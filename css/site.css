@@ -902,3 +902,6 @@ main > .title ~ .band.half:has(.strip-facts) { padding-bottom: clamp(28px, 3vw, 
   .process li::before { margin: 0 auto; }
   .process li:not(:last-child)::after { left: calc(50% + 20px); right: calc(20px - 50%); }
 }
+
+/* an equation right above a centered table is centered too */
+.eq:has(+ .spec) { text-align: center; }
