@@ -733,8 +733,15 @@ main img:is([src*="mando-cad"], [src*="mando-cam"], [src*="mando-sim-crop"]) { o
 @media (max-width: 720px) {
   .spec.req::before { content: "Requirements"; display: block; padding: 10px 20px; background: #0a2a6b; color: #fff; font-weight: 700; font-size: 20px; }
 }
-/* Generator page: header fades to near black on the left, same as the battery page */
-.title.deep.fade { background: linear-gradient(to right, #040a1c, rgb(5 12 34 / .94) 26%, rgb(6 16 46 / .55) 50%, rgb(6 22 60 / 0) 78%), radial-gradient(ellipse 55% 90% at 74% 44%, #4c78cf, #1f459c 52%, #0a2358 100%); }
-@media (max-width: 900px) { .title.deep.fade { background: linear-gradient(to bottom, #040a1c, rgb(5 12 34 / .9) 26%, rgb(6 22 60 / 0) 80%), radial-gradient(ellipse 90% 55% at 55% 66%, #4c78cf, #1f459c 52%, #0a2358 100%); } }
+/* Every header without a full width photo fades to near black on the left, same as the battery page */
+.title.deep { --x: 74%; --lit: #4c78cf; background: linear-gradient(to right, #040a1c, rgb(5 12 34 / .94) 26%, rgb(6 16 46 / .55) 50%, rgb(6 22 60 / 0) 78%), radial-gradient(ellipse 55% 90% at var(--x) 44%, var(--lit), #1f459c 52%, #0a2358 100%); }
+.title.deep:has(.about) { --lit: #24499b; }
+.title.deep:has(img[src*="helmet.jpg"]) { --x: 52%; --lit: #1f459c; }
+@media (max-width: 900px) { .title.deep { background: linear-gradient(to bottom, #040a1c, rgb(5 12 34 / .9) 26%, rgb(6 22 60 / 0) 80%), radial-gradient(ellipse 90% 55% at 55% 66%, var(--lit), #1f459c 52%, #0a2358 100%); } }
 /* Generator page: half the normal gap between the overview and Drivetrain Design */
 main > .title ~ .band.half { padding-bottom: clamp(6px, 1.1vw, 14px); }
+/* The top bar leaves when you scroll down and slides back in when you scroll up (js/menu.js) */
+body > header { position: sticky; top: 0; transition: transform .25s; }
+body > header.away { transform: translateY(-100%); }
+body > header.over { box-shadow: 0 2px 14px rgb(3 12 38 / .45); }
+@media (prefers-reduced-motion: reduce) { body > header { transition: none; } }

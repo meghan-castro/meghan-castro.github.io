@@ -32,4 +32,19 @@
   nav.addEventListener('click', function (event) {
     if (event.target.closest('a')) { set(false); }
   });
+
+  // The top bar slides away while scrolling down and comes back as soon as you scroll up.
+  var bar = document.querySelector('header');
+  var last = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var end = document.documentElement.scrollHeight - window.innerHeight;
+    var y = Math.max(0, Math.min(window.scrollY, end)); // ignores the bounce at both ends on phones
+    bar.classList.toggle('over', y > 0);
+    if (y <= bar.offsetHeight) { bar.classList.remove('away'); last = y; return; }
+    if (Math.abs(y - last) < 6) { return; }
+    var busy = nav.classList.contains('open') || bar.querySelector(':focus-visible');
+    bar.classList.toggle('away', y > last && !busy);
+    last = y;
+  }, { passive: true });
+  bar.addEventListener('focusin', function () { bar.classList.remove('away'); });
 })();
