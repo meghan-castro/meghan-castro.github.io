@@ -502,7 +502,7 @@ img.zooms { cursor: zoom-in; }
 img.zooms:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 dialog { box-sizing: border-box; color: var(--ink); }
 dialog::backdrop { background: rgb(4 16 46 / .88); }
-.zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+.zoom { width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
 .zoom[open] { display: grid; place-items: center; }
 main ~ .zoom figure, .zoom figure { display: grid; place-content: center; justify-items: center; width: 100%; height: 100%; margin: 0; }
 .zoom img { display: block; height: auto; max-width: none; margin: 0; border-radius: 4px; background: #fff; }
@@ -519,7 +519,8 @@ main ~ .zoom figure, .zoom figure { display: grid; place-content: center; justif
 .zoom .next::before { left: 13px; transform: rotate(45deg); }
 .shut::before, .shut::after { content: ""; position: absolute; left: 12px; top: 20px; width: 18px; height: 2px; background: #fff; transform: rotate(45deg); }
 .shut::after { transform: rotate(-45deg); }
-html:has(dialog[open]) { overflow: hidden; }
+/* on touch screens the page is locked; with a mouse the scroll bar stays, so that the page does not shift (js/popup.js stops the scrolling) */
+@media (hover: none) { html:has(dialog[open]) { overflow: hidden; } }
 /* click-through frames that fill their column */
 .flip.fill, .flip.graphs { max-width: none; }
 .flip.fill .slides { aspect-ratio: var(--r); }
@@ -753,6 +754,18 @@ body > header.over { box-shadow: 0 2px 14px rgb(3 12 38 / .45); }
   .menu div:nth-child(2) ul { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; }
   .menu div:nth-child(2) a { min-width: 44px; }
   .menu div:last-child .top { margin-bottom: 0; border-bottom: 0; }
-  html:has(nav.open) { overflow: hidden; }
 }
 @media (max-height: 480px) { .menu { max-height: calc(100dvh - 72px); box-sizing: border-box; } }
+@media (max-width: 720px) and (hover: none) { html:has(nav.open) { overflow: hidden; } }
+/* Scroll bar: a rounded bar in the site's blues; lighter on the dark menu */
+html { --bar: #3d64ad; --bar-on: var(--deep); --rail: #e6edf9; }
+.menu { --bar: #4f79c6; --bar-on: var(--sky); --rail: var(--night); }
+::-webkit-scrollbar { width: 14px; height: 14px; background: var(--rail); }
+::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid var(--rail); border-radius: 7px; background: var(--bar); }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--bar-on); }
+::-webkit-scrollbar-corner { background: var(--rail); }
+@supports not selector(::-webkit-scrollbar) { html, .menu, .jobs-pop { scrollbar-color: var(--bar) var(--rail); } }
+.jobs-pop { overscroll-behavior: contain; }
+/* the bar dims together with the page behind an open picture */
+html:has(dialog[open]) { --bar: #34549a; --rail: #1b2a4d; }
+.jobs-pop { --bar: #3d64ad; --rail: #e6edf9; }

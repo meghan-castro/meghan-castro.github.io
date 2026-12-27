@@ -3,6 +3,14 @@
 (function () {
   function closeOnBackdrop(d) {
     d.addEventListener('click', function (e) { if (e.target === d) { d.close(); } });
+    // The page keeps its scroll bar so that nothing shifts, but it does not scroll behind an open dialog.
+    d.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && d.scrollHeight <= d.clientHeight) { e.preventDefault(); }
+    }, { passive: false });
+    d.addEventListener('keydown', function (e) {
+      var scrolls = ['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].indexOf(e.key) > -1;
+      if (scrolls && d.scrollHeight <= d.clientHeight) { e.preventDefault(); }
+    });
   }
   document.querySelectorAll('[data-opens]').forEach(function (b) {
     var d = document.getElementById(b.getAttribute('data-opens'));
