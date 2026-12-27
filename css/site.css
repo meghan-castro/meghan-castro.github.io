@@ -905,3 +905,18 @@ main > .title ~ .band.half:has(.strip-facts) { padding-bottom: clamp(28px, 3vw, 
 
 /* an equation right above a centered table is centered too */
 .eq:has(+ .spec) { text-align: center; }
+
+/* About Me: the resume and LinkedIn buttons, side by side or, beside the picture on phones, one above the other */
+.cv { display: flex; flex-wrap: wrap; gap: 12px; }
+.cv .btn { justify-content: center; }
+@media (max-width: 720px) and (orientation: portrait) {
+  .title.deep .two.about h1 { padding-top: 0; font-size: 34px; white-space: nowrap; }
+  .title.deep .two.about .cv { --pic: clamp(120px, var(--fill) - 392px, 165px); flex-direction: column; gap: 10px; top: calc(var(--pic) - 82px); }
+}
+@media (max-width: 374px) and (orientation: portrait) {
+  .title.deep .two.about h1 { font-size: 30px; }
+}
+@media (max-width: 374px) and (max-height: 600px) and (orientation: portrait) {
+  .title.deep .two.about .cv { gap: 6px; top: calc(var(--pic) - 62px); }
+  .title.deep .two.about .cv .btn { min-height: 36px; }
+}
