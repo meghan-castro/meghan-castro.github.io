@@ -931,3 +931,28 @@ main > .title ~ .band.half:has(.strip-facts).band { padding-bottom: clamp(40px, 
 @media (min-width: 721px) and (max-width: 1240px) { .title .two:has(> .cadhero) h1 { max-width: 6.2em; } }
 .band > .wrap > .two:last-child > div > p:last-child { margin-bottom: 0; }
 main .title ~ .band:has(+ .band > .wrap > .jobs) { padding-bottom: 46px; }
+
+/* About Me: Technical Skills in four groups */
+.kit.all > div:nth-child(odd) { border-left: 0; }
+.kit.all > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+
+/* About Me on upright phones: LinkedIn and Email share the row under View Resume */
+@media (max-width: 720px) and (orientation: portrait) {
+  .title.deep .two.about .cv { display: grid; grid-template-columns: auto auto; justify-content: start; right: 0; width: auto; }
+  .title.deep .two.about .cv .btn { font-size: 16px; padding: 0 10px; }
+  .title.deep .two.about .cv .btn:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 389px) and (orientation: portrait) {
+  .title.deep .two.about .cv { column-gap: 6px; }
+  .title.deep .two.about .cv .btn { font-size: 15px; padding: 0 7px; }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .title .two.about .cv { gap: 8px; }
+  .title .two.about .cv .btn, .title.deep .two.about .cv .btn { font-size: 16px; padding: 0 10px; }
+}
+@media (max-width: 720px) {
+  .kit.all ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .kit.all > div:last-child ul { grid-template-columns: minmax(0, 1fr); }
+  .kit.all > div:nth-child(2) { border-top: 0; }
+}
+@media (max-width: 340px) { .kit.all ul { grid-template-columns: minmax(0, 1fr); } }
