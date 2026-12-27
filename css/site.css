@@ -745,3 +745,14 @@ body > header { position: sticky; top: 0; transition: transform .25s; }
 body > header.away { transform: translateY(-100%); }
 body > header.over { box-shadow: 0 2px 14px rgb(3 12 38 / .45); }
 @media (prefers-reduced-motion: reduce) { body > header { transition: none; } }
+/* Phone menu: always ends above the browser's own toolbar, scrolls by itself, and the cars sit side by side so that it is short */
+.menu { max-height: calc(100dvh - 90px); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (max-width: 720px) {
+  .menu { gap: 10px; max-height: calc(100vh - 170px); max-height: calc(100dvh - 72px - env(safe-area-inset-bottom)); top: calc(100% + 14px); padding: 12px 20px 16px; box-sizing: border-box; }
+  .menu .top { margin-bottom: 2px; }
+  .menu div:nth-child(2) ul { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; }
+  .menu div:nth-child(2) a { min-width: 44px; }
+  .menu div:last-child .top { margin-bottom: 0; border-bottom: 0; }
+  html:has(nav.open) { overflow: hidden; }
+}
+@media (max-height: 480px) { .menu { max-height: calc(100dvh - 72px); box-sizing: border-box; } }
