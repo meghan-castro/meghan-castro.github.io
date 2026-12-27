@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EMF1 Motor Output Shaft | Meghan Castro</title>
+<meta name="description" content="Motor output shaft, gear ratio and sprocket for the first electric Mines Formula SAE car.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/menu.js" defer></script>
+<script src="js/popup.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Meghan Castro</a>
+    <nav aria-label="Main">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="menu" id="menu">
+        <div>
+          <a class="top" href="projects.html">Projects</a>
+          <ul>
+            <li><a href="emf1-battery.html">EMF1 Battery Housing</a></li>
+            <li><a href="emf1-powertrain.html" aria-current="page">EMF1 Motor Output Shaft</a></li>
+            <li><a href="mandalorian.html">Mandalorian</a></li>
+            <li><a href="brake-rotor.html">Brake Rotor Failure Analysis</a></li>
+            <li><a href="weed-blaster.html">The Weed Blaster</a></li>
+            <li><a href="generator.html">Hand-Crank Powered Generator</a></li>
+            <li><a href="mf12.html#uprights">MF12 Front Uprights</a></li>
+            <li><a href="rc-truck.html">RC Truck Drag Racing</a></li>
+            <li><a href="cfd.html">Flow Simulations</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="formula.html">Formula SAE</a>
+          <ul>
+            <li><a href="mf11.html">MF11</a></li>
+            <li><a href="mf12.html">MF12</a></li>
+            <li><a href="mf13.html">MF13</a></li>
+            <li><a href="emf1.html">EMF1</a></li>
+            <li><a href="formula.html#mf14">MF14</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="about.html">About Me</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="title deep">
+  <div class="wrap two wide">
+    <div>
+      <h1>EMF1 Motor Output Shaft</h1>
+    </div>
+    <img src="img/shaft-stress-3.jpg" width="2600" height="1888" alt="Stress plot of the motor output shaft, with a maximum of 13.96 ksi">
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Project Overview</h2>
+    <div class="solo">
+      
+      <div><p>The motor output shaft couples EMF1's electric motor to the chain drive. It transmits the full motor torque to an 11-tooth drive sprocket, which turns a 50-tooth sprocket on the rear axle at a final drive ratio of 4.55:1.</p>
+      <p>The project progressed through four phases. I first used OptimumLap, a lap time simulation tool, to find the final drive ratio that produces the fastest lap, then selected sprockets that achieve a ratio close to that optimum within the packaging limits of the car. Next, I measured one of the existing motor sprockets as the reference for our own. Finally, I verified the strength of the shaft with finite element analysis (FEA).</p></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <div class="steps"><h2 class="sect">Gear Ratio Selection</h2>
+    <div class="flow"><figure><svg viewBox="0 0 620 352" role="img" aria-label="Simulated lap time against final drive ratio. Lap time falls from about 53.3 seconds at a ratio of 3 to about 51.7 seconds near 4.5, then rises to about 52.1 at 5." style="width:100%;height:auto;display:block;font:300 16px IBM Plex Sans,sans-serif" fill="#0d1a33"><line x1="64" x2="604" y1="290.0" y2="290.0" stroke="#dfe7f3"/><text x="52" y="295.0" text-anchor="end">51</text><line x1="64" x2="604" y1="206.66666666666669" y2="206.66666666666669" stroke="#dfe7f3"/><text x="52" y="211.66666666666669" text-anchor="end">52</text><line x1="64" x2="604" y1="123.33333333333334" y2="123.33333333333334" stroke="#dfe7f3"/><text x="52" y="128.33333333333334" text-anchor="end">53</text><line x1="64" x2="604" y1="40.0" y2="40.0" stroke="#dfe7f3"/><text x="52" y="45.0" text-anchor="end">54</text><text x="64.0" y="314" text-anchor="middle">3</text><text x="199.0" y="314" text-anchor="middle">3.5</text><text x="334.0" y="314" text-anchor="middle">4</text><text x="469.0" y="314" text-anchor="middle">4.5</text><text x="604.0" y="314" text-anchor="middle">5</text><line x1="64" x2="604" y1="290" y2="290" stroke="#8a98b5"/><polyline fill="none" stroke="#1a5cff" stroke-width="2" points="64.0,102.5 100.0,121.0 136.0,138.6 172.0,154.8 207.8,168.7 243.9,181.7 279.8,195.1 315.8,204.4 352.2,216.4 388.5,225.6 424.1,232.6 460.2,235.4 496.0,234.0 532.1,227.5 568.2,214.5 604.2,196.5"/><g><title>Ratio 3.00: 53.2 s</title><circle cx="64.0" cy="102.5" r="13" fill="transparent"/><circle cx="64.0" cy="102.5" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 3.13: 53.0 s</title><circle cx="100.0" cy="121.0" r="13" fill="transparent"/><circle cx="100.0" cy="121.0" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 3.27: 52.8 s</title><circle cx="136.0" cy="138.6" r="13" fill="transparent"/><circle cx="136.0" cy="138.6" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 3.40: 52.6 s</title><circle cx="172.0" cy="154.8" r="13" fill="transparent"/><circle cx="172.0" cy="154.8" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 3.53: 52.5 s</title><circle cx="207.8" cy="168.7" r="13" fill="transparent"/><circle cx="207.8" cy="168.7" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 3.67: 52.3 s</title><circle cx="243.9" cy="181.7" r="13" fill="transparent"/><circle cx="243.9" cy="181.7" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 3.80: 52.1 s</title><circle cx="279.8" cy="195.1" r="13" fill="transparent"/><circle cx="279.8" cy="195.1" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 3.93: 52.0 s</title><circle cx="315.8" cy="204.4" r="13" fill="transparent"/><circle cx="315.8" cy="204.4" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 4.07: 51.9 s</title><circle cx="352.2" cy="216.4" r="13" fill="transparent"/><circle cx="352.2" cy="216.4" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 4.20: 51.8 s</title><circle cx="388.5" cy="225.6" r="13" fill="transparent"/><circle cx="388.5" cy="225.6" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 4.33: 51.7 s</title><circle cx="424.1" cy="232.6" r="13" fill="transparent"/><circle cx="424.1" cy="232.6" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 4.47: 51.7 s</title><circle cx="460.2" cy="235.4" r="13" fill="transparent"/><circle cx="460.2" cy="235.4" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 4.60: 51.7 s</title><circle cx="496.0" cy="234.0" r="13" fill="transparent"/><circle cx="496.0" cy="234.0" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 4.73: 51.8 s</title><circle cx="532.1" cy="227.5" r="13" fill="transparent"/><circle cx="532.1" cy="227.5" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 4.87: 51.9 s</title><circle cx="568.2" cy="214.5" r="13" fill="transparent"/><circle cx="568.2" cy="214.5" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><g><title>Ratio 5.00: 52.1 s</title><circle cx="604.2" cy="196.5" r="13" fill="transparent"/><circle cx="604.2" cy="196.5" r="4.5" fill="#1a5cff" stroke="#fff" stroke-width="2"/></g><text x="460" y="215" text-anchor="middle" font-weight="400">fastest near 4.5</text><text x="334" y="342" text-anchor="middle">Final drive ratio</text><text x="16" y="24" >Lap time, seconds</text></svg><figcaption>Simulated Lap Time by Final Drive Ratio</figcaption></figure>
+      <p>The final drive ratio sets the tradeoff between acceleration and top speed. Using OptimumLap, I performed a batch run of 16 final drive ratios ranging from 3 to 5, and lap time reached a minimum near 4.5. A lower ratio gives up acceleration, while a higher ratio gives up top speed.</p>
+      <p>Due to the space constraints of the modified chassis, I selected an 11-tooth motor sprocket. This is the smallest it can be without a damaging force distribution as the sprocket rotates, since fewer teeth increase the fluctuation in chain speed and tension known as chordal action.</p>
+      <p>I initially paired it with a 55-tooth axle sprocket, for a ratio of 5. The 55-tooth sprocket did not fit within the car, so we selected a 50-tooth sprocket instead. The resulting ratio of 4.55 satisfies the packaging constraint and falls near the minimum of the lap time curve.</p>
+      <p>This selection also set the chain force applied in the FEA. Chain tension equals the motor torque divided by the pitch radius of the motor sprocket, so a small 11-tooth sprocket increases the force that the shaft must withstand. The resulting load is 5397&nbsp;N.</p>
+    </div><h2 class="sect">Motor Sprocket Measurement</h2>
+    <div class="two top">
+      <div>
+      <p>We originally planned to machine the sprocket directly into the motor output shaft. The size and tooth profile of the existing sprocket were undocumented, so I measured one that we knew worked. I reverse engineered its tooth geometry with an optical comparator, which projects a magnified silhouette of the part onto a screen.</p>
+      <p>We have since changed the design to a separate sprocket that is cut on a waterjet and mounted onto the end of the shaft. Changing from a computer numerical control (CNC) lathe to a waterjet improved the tolerance of the part and allowed a smaller bearing on the motor output shaft.</p></div>
+      <div><figure><img class="crop" src="img/sprocket.jpg" width="1000" height="1267" loading="lazy" alt="Magnified view of sprocket teeth on a round optical comparator screen"><figcaption>Sprocket Teeth on the Optical Comparator</figcaption></figure></div>
+    </div></div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Output Shaft Analysis</h2>
+    <p>The shaft is made from AISI 8620 steel. I performed FEA on it to determine the stresses from the motor torque and the chain tension, which act at the same time.</p>
+    <div class="two top level"><div><h3 class="sub" style="margin-top:0">FEA Setup</h3>
+    <p>The torque was applied to the cylindrical face that mounts onto the motor, because the reaction to the motor's applied torque is what places the shaft in torsion. At the opposite end, the tensioned chain pulls on the sprocket. I modeled this load as the 5397&nbsp;N chain force on the sprocket mounting face, tangent to the face and in the direction of the axle sprocket. The chain force also bends the shaft, so the model captures combined torsion and bending.</p>
+    <p>The mesh shown is from the updated shaft model, which is fixed at the flange bolt holes and loaded at the sprocket seat. The stress results on this page are from the previous model.</p></div><div><figure><img src="img/shaft-mesh-2.png" width="1232" height="922" loading="lazy" alt="Meshed model of the motor output shaft with fixtures at the flange bolt holes and loads on the sprocket seat"><figcaption>Mesh of the Updated Shaft Model</figcaption></figure></div></div>
+    <h3 class="sub">Endurance Limit</h3>
+    <p>The shaft rotates while the chain pulls in a constant direction, so each point on its surface alternates between tension and compression with every revolution. The shaft must therefore be designed against fatigue, which means that the stress must remain below the endurance limit, the stress a material can withstand for an almost infinite number of cycles.</p>
+    <p>I calculated the endurance limit with the C-factor method. The endurance limit, S<sub>e</sub>&prime;, of a material is a published value found by consistent lab testing. For this steel, annealed AISI 8620, it is approximately 43 ksi. The method multiplies that value by a series of correction factors to estimate the endurance limit of the actual part, S<sub>e</sub>:</p>
+    <p class="eq">S<sub>e</sub> = C<sub>load</sub> &times; C<sub>size</sub> &times; C<sub>surf</sub> &times; C<sub>temp</sub> &times; C<sub>reliab</sub> &times; S<sub>e</sub>&prime;</p>
+    <div class="spec three factors"><table>
+      <thead><tr><th scope="col">Factor</th><th scope="col">Equation</th><th scope="col">Value</th></tr></thead>
+      <tbody><tr><th scope="row">C<sub>load</sub></th><td data-l="Equation">1 for combined bending and torsion</td><td data-l="Value">1</td></tr><tr><th scope="row">C<sub>size</sub></th><td data-l="Equation">0.869 d<sup>&minus;0.097</sup>, with d = 0.748 in</td><td data-l="Value">0.894</td></tr><tr><th scope="row">C<sub>surf</sub></th><td data-l="Equation">2.7 S<sub>ut</sub><sup>&minus;0.265</sup> for a machined surface, with S<sub>ut</sub> = 76 ksi</td><td data-l="Value">0.857</td></tr><tr><th scope="row">C<sub>temp</sub></th><td data-l="Equation">1 for T &le; 450 °C</td><td data-l="Value">1</td></tr><tr><th scope="row">C<sub>reliab</sub></th><td data-l="Equation">99% reliability</td><td data-l="Value">0.814</td></tr></tbody>
+    </table></div>
+    <p class="after">The resulting endurance limit of the shaft, S<sub>e</sub>, is 26.8 ksi. To maintain a factor of safety (FOS) of approximately 2, the team designed to a reduced endurance limit of 14 ksi.</p>
+    <h3 class="sub">FEA Results</h3>
+    <p>The image at the top of this page shows the resulting von Mises stress distribution. The highest stresses occur at the changes in cross section and on the sprocket mounting face. The maximum stress is 14.0 ksi, which meets the design limit. Compared with the yield strength of 55 ksi, this gives an FOS of 3.9 against yielding. Compared with the calculated endurance limit of 26.8 ksi, the FOS is 1.9 against fatigue, which conservatively treats the entire stress as fully reversed.</p>
+  </div>
+</section><section class="band">
+  <div class="wrap next">
+    <a class="btn back" href="projects.html">Return to All Projects</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Meghan Castro</strong><br>
+      Mechanical Engineering, Colorado School of Mines
+    </div>
+    <div>
+      <a href="mailto:meghan_castro@mines.edu">meghan_castro@mines.edu</a><br>
+      <a href="https://www.linkedin.com/in/meghan-castro">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

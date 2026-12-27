@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EMF1 Battery Housing | Meghan Castro</title>
+<meta name="description" content="How Meghan Castro redesigned the battery housing for the first electric Mines Formula SAE car.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/menu.js" defer></script>
+<script src="js/popup.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Meghan Castro</a>
+    <nav aria-label="Main">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="menu" id="menu">
+        <div>
+          <a class="top" href="projects.html">Projects</a>
+          <ul>
+            <li><a href="emf1-battery.html" aria-current="page">EMF1 Battery Housing</a></li>
+            <li><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></li>
+            <li><a href="mandalorian.html">Mandalorian</a></li>
+            <li><a href="brake-rotor.html">Brake Rotor Failure Analysis</a></li>
+            <li><a href="weed-blaster.html">The Weed Blaster</a></li>
+            <li><a href="generator.html">Hand-Crank Powered Generator</a></li>
+            <li><a href="mf12.html#uprights">MF12 Front Uprights</a></li>
+            <li><a href="rc-truck.html">RC Truck Drag Racing</a></li>
+            <li><a href="cfd.html">Flow Simulations</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="formula.html">Formula SAE</a>
+          <ul>
+            <li><a href="mf11.html">MF11</a></li>
+            <li><a href="mf12.html">MF12</a></li>
+            <li><a href="mf13.html">MF13</a></li>
+            <li><a href="emf1.html">EMF1</a></li>
+            <li><a href="formula.html#mf14">MF14</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="about.html">About Me</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="title deep">
+  <div class="wrap two large">
+    <div>
+      <h1>EMF1 Battery Housing</h1>
+    </div>
+    <img class="bare" src="img/battery.webp" width="1531" height="812" alt="CAD model of the battery pack with five modules side by side in a vented housing">
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sect">Project Overview</h2>
+    <div class="solo">
+      
+      <div>
+        <p>Formula SAE (FSAE) rules require the battery to be removed from the car for every charge. EMF1 uses a modified MF12 chassis. Everything behind the main roll hoop is being cut off and redesigned to comply with the protective envelope requirements in the electric vehicle (EV) rules. Using a modified chassis, instead of one designed around battery removal, makes packaging, installation and mounting more difficult.</p>
+        <p>The original layout stacked the modules on top of each other. This raised the center of gravity, complicated the geometry and left the housing too long to fit in the chassis. I redesigned the housing by rotating the modules, which allows all five to sit side by side.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><h2 class="sect">Battery Pack Overview</h2>
+    <div class="two top">
+    <div>
+      
+      <p>The tractive battery is the car's high voltage battery pack, designed and built by our team. It contains five modules, each of which consists of 96 cells. Each cell connects to the busbar through a nickel linkage. The pack is air cooled, with side mounted intake vents and pull fans mounted on the back of the housing.</p>
+      <p>I am responsible for the housing design and for packaging the battery in the car. As of November 2026, one of the five modules had been built and load tested up to 172 A, and the housing design was being finalized.</p>
+    </div>
+    <dl class="facts pairs">
+      <div><dt>432 V</dt><dd>nominal and 504 V maximum, 5s24s4p</dd></div>
+      <div><dt>7.26 kWh</dt><dd>total energy</dd></div>
+      <div><dt>3.75 in</dt><dd>shorter than the first layout</dd></div>
+      <div><dt>400 g</dt><dd>lighter than the first layout</dd></div>
+    </dl>
+  </div></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sect">Design Requirements</h2>
+    <div class="spec"><table>
+      <thead><tr><th scope="col">Requirement</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Remove the battery pack from the car for charging</th><td>FSAE rules require removal for every charge cycle.</td></tr>
+      <tr><th scope="row">Package the battery within the existing chassis</th><td>EMF1 uses a modified MF12 chassis to reduce cost and maximize data collection for EMF2.</td></tr>
+      <tr><th scope="row">Enclose every module on six sides</th><td>Each module requires its own containment within the housing, as specified by FSAE rules.</td></tr>
+      <tr><th scope="row">Limit holes in all housing panels to 10 mm</th><td>FSAE rules set this limit for all ventilation holes.</td></tr>
+      <tr><th scope="row">Retain modules mechanically</th><td>Mechanical attachment is required by FSAE rules.</td></tr>
+    </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap">
+    <h2 class="sect">Layout Redesign</h2>
+    <div class="solo">
+      
+      <p>The original design stacked the modules on top of each other. I rotated them to sit side by side in individual slots, which lowers the center of gravity, shortens the housing, simplifies installation, and makes mounting the battery to the chassis easier. The sketch outlines and computer-aided design (CAD) models below compare the two layouts.</p>
+    </div>
+    <div class="two gap framed stacked">
+      <div><figure><img src="img/outline-original-walls.jpg" width="1200" height="1050" loading="lazy" alt="Front and side outlines of the original housing, with three levels of slots and a middle wall"><figcaption>Original Housing 3D Sketch Outline</figcaption></figure></div>
+      <div><figure><img src="img/layout-1.jpg" width="1200" height="800" loading="lazy" alt="First housing design, two columns of three stacked slots"><figcaption>Original Housing CAD</figcaption></figure><p>The cells were held vertically, which was ideal because each cell has an internal tab that can break under vibration. The attic containing the contactors, battery management system (BMS), insulation monitoring device (IMD), and other shutdown system components was stored in one of the upper compartments. Stacking the modules on three levels made the housing taller and too long to fit in the chassis.</p></div>
+      <div><figure><img src="img/outline-redesign-walls.jpg" width="1200" height="1050" loading="lazy" alt="Front and side outlines of the redesigned housing, with five upright slots"><figcaption>Redesigned Housing 3D Sketch Outline (Without the Attic)</figcaption></figure></div>
+      <div><figure><img src="img/layout-2.jpg" width="1200" height="800" loading="lazy" alt="Current housing design, five upright slots in a row with an electronics shelf above"><figcaption>Redesigned Housing CAD</figcaption></figure><p>The cells are oriented horizontally. This allows all five modules to be on one level with the attic above. Compared with the original, the housing is 3.75 in shorter, 400 g lighter and slightly wider, and its center of gravity is lower. The horizontal orientation raised a concern that vibration could damage the internal tab in each cell, which I address in the analysis below.</p></div>
+    </div>
+    <div class="spec three"><table>
+      <thead><tr><th scope="col">Comparison</th><th scope="col">Original Housing</th><th scope="col">Redesigned Housing</th></tr></thead>
+      <tbody><tr><th scope="row">Cell orientation</th><td data-l="Original">Vertical</td><td data-l="Redesign">Horizontal</td></tr><tr><th scope="row">Module arrangement</th><td data-l="Original">Stacked on three levels</td><td data-l="Redesign">Side by side on one level</td></tr><tr><th scope="row">Shutdown system components</th><td data-l="Original">Stored in one of the upper compartments</td><td data-l="Redesign">Stored in the attic above the modules</td></tr><tr><th scope="row">Length</th><td data-l="Original">Too long to fit in the chassis</td><td data-l="Redesign">3.75 in shorter</td></tr><tr><th scope="row">Height</th><td data-l="Original">Taller</td><td data-l="Redesign">Lower, not including the attic</td></tr><tr><th scope="row">Width</th><td data-l="Original">Narrower</td><td data-l="Redesign">Slightly wider</td></tr><tr><th scope="row">Mass</th><td data-l="Original">Baseline</td><td data-l="Redesign">400 g lighter</td></tr><tr><th scope="row">Center of gravity</th><td data-l="Original">Higher</td><td data-l="Redesign">Lower</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sect">Cell Orientation Vibration Analysis</h2>
+    <p>Inside each cell, a small metal tab connects the jellyroll, the wound electrode layers that store energy, to the cell housing. Fatigue failure of this tab can disconnect the cell or cause an internal short circuit. In the original layout, the cells stood upright, in line with the car's main vibrations in the vertical z axis. The redesign places the cells horizontally, so vertical loads act across the jellyroll, which then behaves like a cantilever beam with a fixed support at the tab. This made tab failure from vibration a concern for the redesign.</p>
+    <p>To estimate the loads that EMF1 will experience, I analyzed a section of the vertical acceleration data from MF13's endurance run, where road texture is the main source of vertical loading. I wrote a MATLAB script that converts the signal from the time domain to the frequency domain, which separates the slow and fast loads that overlap in the raw data.</p>
+    <p>The script subtracts the mean acceleration to isolate the dynamic component and applies a Hann window to reduce spectral leakage from the ends of the recording. It then computes a single-sided amplitude spectrum with a fast Fourier transform (FFT). The peaks in the resulting plot are the frequencies with the largest acceleration amplitudes.</p>
+    <figure class="gap plot"><img src="img/spectrum.jpg" width="1520" height="926" loading="lazy" alt="Plot of acceleration amplitude against frequency from 0 to 5 hertz, with the highest peaks below 0.5 hertz and one marked at 0.208 hertz"><figcaption>Acceleration Frequency Spectrum from MF13 Endurance Data</figcaption></figure>
+    <p>The dominant frequency is 0.208 Hz, or about one cycle every five seconds. Its amplitude is 0.39 g after correcting for the Hann window, which halves the plotted value of 0.19 g. Nearly all of the signal energy falls below 1 Hz.</p>
+    <p>The data was sampled at 10 Hz, so the spectrum cannot resolve frequencies above 5 Hz. I used cell-level test data to evaluate the higher frequencies.</p>
+    <h3 class="sub">Cell Safety Test Report</h3>
+    <p>To evaluate the horizontal orientation, I referenced the UN 38.3 safety test report for our cells, the Molicel P42A. The vibration and shock tests were each performed along three perpendicular axes, which covers both cell orientations.</p>
+    <figure><div class="spec three"><table>
+      <thead><tr><th scope="col">Test</th><th scope="col">Conditions</th><th scope="col">Result</th></tr></thead>
+      <tbody><tr><th scope="row">Vibration</th><td data-l="Conditions">Sine sweep from 7 to 200 Hz, with 1 g up to 18 Hz and rising to 8 g above about 50 Hz, for 3 hours along each axis</td><td data-l="Result">All 10 cells passed and kept at least 99.95% of their voltage</td></tr><tr><th scope="row">Shock</th><td data-l="Conditions">Half-sine pulses of 150 g for 6 ms, with 18 shocks across the three axes</td><td data-l="Result">All 10 cells passed and kept at least 99.95% of their voltage</td></tr></tbody>
+    </table></div>
+    <figcaption class="source">Source: AnTek Certification Inc., Lithium Ion Battery Safety Testing Report TW1906114-001, INR-21700-P42A, July 12, 2019.</figcaption></figure>
+    <p>The cells passed vibration levels from 1 g to 8 g, compared with a peak amplitude of 0.39 g in the MF13 data. They also passed 150 g shocks, compared with the 40 g lateral and longitudinal loads that FSAE rules specify for retaining the modules. These results indicate that the loads expected on EMF1 should not cause a broken tab or a shorted cell in either orientation. The redesigned housing with horizontal cells is therefore a reasonable design, and its development can continue.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><div class="two top">
+    <div>
+      <h2 class="sect">Next Steps</h2>
+      <p>The epoxy that mounts the modules must retain its strength above 60 °C before our Structural Equivalency Spreadsheet (SES), the preliminary structural inspection, can be approved. The steel and ABS samples are bonded, and tensile testing is the next step.</p>
+      <p>I also wrote the standard operating procedures (SOPs) for module assembly, fusible link testing, charging, discharging and installation. These were reviewed by our team advisor and the campus safety office. With the SOPs approved, we have begun building the next four modules.</p>
+    </div>
+    <div>
+      <h2 class="sect">Lessons Learned</h2>
+      <p>Packaging, structure, cooling and rules compliance are all codependent. Changing how the modules are oriented changed how the pack could be removed from the car, so I approached the design as one system.</p>
+      <p>Building and testing one module before the other four validated both the design and the assembly process.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="band">
+  <div class="wrap next">
+    <a class="btn back" href="projects.html">Return to All Projects</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Meghan Castro</strong><br>
+      Mechanical Engineering, Colorado School of Mines
+    </div>
+    <div>
+      <a href="mailto:meghan_castro@mines.edu">meghan_castro@mines.edu</a><br>
+      <a href="https://www.linkedin.com/in/meghan-castro">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

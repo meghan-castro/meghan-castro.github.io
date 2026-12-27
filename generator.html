@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hand-Crank Powered Generator | Meghan Castro</title>
+<meta name="description" content="A belt driven hand-crank generator that charges a phone, designed by Meghan Castro's team in fall 2025.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/menu.js" defer></script>
+<script src="js/slides.js" defer></script>
+<script src="js/popup.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Meghan Castro</a>
+    <nav aria-label="Main">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="menu" id="menu">
+        <div>
+          <a class="top" href="projects.html">Projects</a>
+          <ul>
+            <li><a href="emf1-battery.html">EMF1 Battery Housing</a></li>
+            <li><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></li>
+            <li><a href="mandalorian.html">Mandalorian</a></li>
+            <li><a href="brake-rotor.html">Brake Rotor Failure Analysis</a></li>
+            <li><a href="weed-blaster.html">The Weed Blaster</a></li>
+            <li><a href="generator.html" aria-current="page">Hand-Crank Powered Generator</a></li>
+            <li><a href="mf12.html#uprights">MF12 Front Uprights</a></li>
+            <li><a href="rc-truck.html">RC Truck Drag Racing</a></li>
+            <li><a href="cfd.html">Flow Simulations</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="formula.html">Formula SAE</a>
+          <ul>
+            <li><a href="mf11.html">MF11</a></li>
+            <li><a href="mf12.html">MF12</a></li>
+            <li><a href="mf13.html">MF13</a></li>
+            <li><a href="emf1.html">EMF1</a></li>
+            <li><a href="formula.html#mf14">MF14</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="about.html">About Me</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="title deep fade">
+  <div class="wrap two">
+    <div>
+      <h1>Hand-Crank Powered Generator</h1>
+    </div>
+    <img src="img/generator.jpg" width="1100" height="922" alt="CAD model of the box shaped generator with a crank on each side">
+  </div>
+</section><section class="band half">
+  <div class="wrap">
+    <h2 class="sect">Project Overview</h2>
+    <div class="solo">
+      
+      <div><p>This portable generator straps to a table or tree and charges a phone where no outlet is available. I was responsible for all aspects of the project except the electronics.</p></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Drivetrain Design</h2>
+    <div class="two top">
+      <div>
+      <p>We compared spur gears, bevel gears, a chain drive, a planetary gearbox and belts. Belts were compact, quiet, efficient and among the least expensive options, so I designed a two-stage timing belt drive with a 1:16 ratio. Turning the cranks at 60 RPM drives the motor at 960 RPM.</p>
+      <p>I then calculated the belt tension, pulley sizes, minimum axle diameters and bearing life, and verified the axle with finite element analysis (FEA). I also designed and machined an adapter to mount the small pulley on the motor. In the final design, a center wall keeps the axles short and separates the electronics.</p></div>
+      <div><dl class="facts pairs"><div><dt>9.8 W</dt><dd>average output</dd></div><div><dt>4 min 30 s</dt><dd>to charge a phone by 5%</dd></div><div><dt>1:16</dt><dd>gear ratio</dd></div><div><dt>25 ft</dt><dd>drop from a parking garage, still operational</dd></div></dl></div>
+    </div><div class="row" style="--n: 3; --r: 4 / 3">
+      <figure><img src="img/gen-prelim.jpg" width="895" height="923" loading="lazy" alt="CAD of the first motor and pulley layout"><figcaption>Initial Drivetrain Layout</figcaption></figure>
+      <figure><img class="whole" src="img/gen-inside.jpg" width="1200" height="711" loading="lazy" alt="Top view CAD of the inside of the generator"><figcaption>Interior of the Final Design</figcaption></figure>
+      <figure><img src="img/gen-adapter.jpg" width="878" height="425" loading="lazy" alt="Machined steel adapter on a motor shaft"><figcaption>Machined Motor Pulley Adapter</figcaption></figure>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Belt Spacing and Tension</h2>
+    <div class="two">
+      <div><figure><img class="crop" src="img/gen-belt.jpg" width="1000" height="1000" loading="lazy" alt="Timing belt stretched between two pulleys on a fixture plate"><figcaption>Measuring Belt Spacing on a Fixture Plate</figcaption></figure></div>
+      <div>
+      <p>The center distance between axles must be large enough to tension the belt but small enough to allow installation. I mounted the pulleys on a fixture plate and tested several spacings. A center distance of 2.75 in performed best and set the housing dimensions.</p>
+      <p>The belts also required a tensioner. A wire tensioner worked but added friction and wore the belt, so we replaced it with a bearing whose outer race rolls with the belt.</p></div>
+    </div>
+  </div>
+</section><section class="band deep">
+  <div class="wrap">
+    <h2 class="sect">Housing Redesign</h2>
+    <div class="two">
+      <div>
+      <p>The first housing was bolted together from separate pieces, and the tolerance stack-up misaligned the axles. I redesigned it as a single 3D printed part with the bearings pressed into aluminum plates.</p>
+      <p>Before printing the full housing, I printed a half-scale version. It showed that the bolt holes and the light needed to be relocated. I also printed half-scale 1/4-20 bolts, which threaded correctly.</p></div>
+      <div><figure class="flip fill" style="--r: 5 / 4"><div class="slides" role="group" aria-label="Housing versions">
+      <div class="strip"><img data-caption="Half-Scale and Full-Size Housings" src="img/gen-half.jpg" width="1000" height="1067" loading="lazy" alt="Small purple half scale housing beside the larger blue and green one">
+        <img data-caption="Final Housing CAD" src="img/gen-cad.jpg" width="1000" height="800" loading="lazy" alt="CAD of the final housing with the light and a crank on each side"></div>
+    </div><figcaption>Half-Scale and Full-Size Housings</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Testing</h2>
+    <div class="two">
+      <div>
+      <p>At a comfortable cranking pace, the generator averaged 9.8 W over three trials. A phone gained 1% in 50 seconds and 5% in 4 minutes and 30 seconds.</p>
+      <p>The original crank arms were laser cut from medium-density fiberboard (MDF) with a D-shaped cutout and were tested on an aluminum D-shaft. At the torque required to start cranking, the MDF wore out quickly. To correct this, the end of the shaft was changed to a square profile, which provides more faces to carry the load consistently and reduced the maximum stress.</p>
+      <p>We conducted impact testing by dropping the prototype from just under 6&nbsp;ft and then off the second floor of a parking garage. The bottom corner and the light's hinge were damaged, but the mechanism still functioned and the majority of the housing was undamaged. No components were lost.</p></div>
+      <div><figure><img src="img/gen-real-3.jpg" width="1456" height="1016" loading="lazy" alt="Hands holding the black generator after the drop tests"><figcaption>Completed Generator After Drop Testing</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap next">
+    <a class="btn back" href="projects.html">Return to All Projects</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Meghan Castro</strong><br>
+      Mechanical Engineering, Colorado School of Mines
+    </div>
+    <div>
+      <a href="mailto:meghan_castro@mines.edu">meghan_castro@mines.edu</a><br>
+      <a href="https://www.linkedin.com/in/meghan-castro">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

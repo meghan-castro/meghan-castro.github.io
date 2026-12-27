@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EMF1 | Meghan Castro</title>
+<meta name="description" content="Meghan Castro's work as EV Powertrain Lead on EMF1, the first electric Mines Formula SAE car.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/menu.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/slides.js" defer></script>
+<script src="js/popup.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Meghan Castro</a>
+    <nav aria-label="Main">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="menu" id="menu">
+        <div>
+          <a class="top" href="projects.html">Projects</a>
+          <ul>
+            <li><a href="emf1-battery.html">EMF1 Battery Housing</a></li>
+            <li><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></li>
+            <li><a href="mandalorian.html">Mandalorian</a></li>
+            <li><a href="brake-rotor.html">Brake Rotor Failure Analysis</a></li>
+            <li><a href="weed-blaster.html">The Weed Blaster</a></li>
+            <li><a href="generator.html">Hand-Crank Powered Generator</a></li>
+            <li><a href="mf12.html#uprights">MF12 Front Uprights</a></li>
+            <li><a href="rc-truck.html">RC Truck Drag Racing</a></li>
+            <li><a href="cfd.html">Flow Simulations</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="formula.html">Formula SAE</a>
+          <ul>
+            <li><a href="mf11.html">MF11</a></li>
+            <li><a href="mf12.html">MF12</a></li>
+            <li><a href="mf13.html">MF13</a></li>
+            <li><a href="emf1.html" aria-current="page">EMF1</a></li>
+            <li><a href="formula.html#mf14">MF14</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="about.html">About Me</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="title opening carback cad">
+  <img src="img/battery.webp" width="1531" height="812" alt="CAD model of the battery pack with five modules side by side in a vented housing">
+  <div class="wrap">
+    <h1>EMF1</h1>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Project Overview</h2>
+    <div class="solo">
+      
+      <div><p>EMF1 is the team's first electric vehicle (EV) and is built using a cut apart and redesigned MF12 chassis. I was elected EV Powertrain Lead, and I am leading the development of the car. Since my first semester as lead, the powertrain team has grown from 6 members to 18, the majority of whom are freshmen.</p></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">My Design Work</h2>
+    <div class="solo">
+      
+      <div>
+      <p>I am responsible for the battery housing design and for packaging the battery in the car. I also selected the final drive ratio, verified the strength of the motor output shaft and sized the fusible links that isolate a faulted cell.</p></div>
+    </div><div class="projects"><article>
+        <div class="slides" role="group" aria-label="Pictures of EMF1 Battery Housing">
+          <div class="strip"><img src="img/housing-original.jpg" width="1200" height="900" loading="lazy" alt="CAD model of the original battery housing with three levels of stacked slots">
+            <img src="img/cards/housing-2.jpg" width="1200" height="900" loading="lazy" alt="CAD model of the redesigned battery housing with five upright slots on one level"></div>
+        </div>
+        <h3><a href="emf1-battery.html">EMF1 Battery Housing</a></h3>
+        <p>I redesigned the high voltage battery housing to package five modules within a modified chassis and comply with Formula SAE rules. The new layout is 3.75 in shorter and 400 g lighter.</p>
+      </article><article>
+        <div class="slides one"><div class="strip"><img src="img/shaft-stress-card-3.jpg" width="2400" height="1800" loading="lazy" alt="Stress plot of a motor output shaft, mostly blue"></div></div>
+        <h3><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></h3>
+        <p>I selected the final drive ratio through lap time simulation, reverse engineered the motor sprocket and verified the motor output shaft with finite element analysis (FEA) and a fatigue analysis.</p><p class="status">In progress</p>
+      </article></div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Battery Module Overview</h2>
+    <div class="two">
+      <div><p>Each battery module holds 96 cells in a 24s4p configuration between two boards, enclosed by a frame with a thin sheet over each face. All five modules are identical, which allowed us to validate the design and assembly process on one module before committing to the rest.</p><p>The first of the five modules has been built. Our new members are working hard to prepare for testing, build mock-ups for fitment testing and assemble the remaining four modules.</p></div>
+      <div><figure><img src="img/battery-open.jpg" width="1194" height="767" loading="lazy" alt="CAD of the battery with the near walls hidden, showing a module inside"><figcaption>Battery Pack with the Near Walls Hidden</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sect">Module Testing</h2>
+    <div class="solo">
+      
+      <div>
+        <p>To discharge the module at a controlled current, I rewired an AC load bank by removing the relays and reconfiguring the resistors to set the load resistance. We stepped the current from 30 A to 172 A, or 43 A per cell, which is about 96% of the cell's 45 A rating.</p>
+        <p>We then used the load bank to evaluate forced air cooling. After a 20 second discharge at 172 A, the temperature in the closed box rose from 29 °C to 38 °C over an hour without reaching steady state. With the fans on, the module peaked at about 33.5 °C and then gradually cooled. The fan test started about 2 °C warmer.</p>
+      </div>
+    </div>
+    <div class="two gap bigplot"><figure><img class="crop bank" src="img/load-bank.jpg" width="900" height="1200" loading="lazy" alt="Opened load bank showing its original relays and wiring"><figcaption>Unmodified Load Bank in AC Configuration</figcaption></figure><figure class="flip plots"><div class="slides" role="group" aria-label="Module temperature plots">
+      <div class="strip"><picture data-caption="Module Temperature in a Closed Box"><source media="(max-width: 720px)" srcset="img/temp-closed-3-small.png"><img src="img/temp-closed-3.png" width="1940" height="990" loading="lazy" alt="Closed box temperature rising from about 29 to 38 degrees Celsius over an hour"></picture>
+        <picture data-caption="Module Temperature in a Closed Box with Fans"><source media="(max-width: 720px)" srcset="img/temp-fan-3-small.png"><img src="img/temp-fan-3.png" width="1940" height="990" loading="lazy" alt="Fan cooled temperature rising from about 31.5 to 33.5 degrees Celsius then falling below 32"></picture></div>
+    </div><figcaption>Module Temperature in a Closed Box</figcaption></figure></div>
+  </div>
+</section><section class="band deep">
+  <div class="wrap">
+    <h2 class="sect">Fusible Links</h2>
+    <div class="two top">
+      <div>
+      <p>Each cell connects to the busbar through a thin nickel fusible link. If a cell shorts internally, the cells in parallel with it discharge into the fault. The link then melts and isolates the shorted cell.</p>
+      <p>The cells are rated for 45 A. Each link must carry that current continuously and still open quickly under a fault, so we targeted a maximum continuous current of about 80 A. The links currently pass at every current level required for Formula SAE technical inspection.</p></div>
+      <div><figure class="tall crop-link"><div class="clip"><video data-clip="always" muted loop playsinline preload="none" width="1080" height="960" poster="video/fusible-link-2.jpg" aria-label="Slow motion of a thin metal link glowing red and breaking between two copper blocks"><source src="video/fusible-link-2.mp4" type="video/mp4"></video></div><figcaption>Fusible Link Test</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Standard Operating Procedures</h2>
+    <div class="two top">
+      <div>
+      <p>I wrote the standard operating procedures (SOPs) for our battery work, from epoxying the first cells to installing the finished pack. They were then reviewed by our team advisor and the campus environmental health and safety team.</p>
+      <p>Safety is a central part of these procedures because our work ranges from chemical exposure to high current and metalworking. Writing SOPs taught me to understand each process well enough to explain why every step is there.</p></div>
+      <div><div class="spec"><table>
+      <thead><tr><th scope="col">Work Covered</th><th scope="col">Procedures</th></tr></thead>
+      <tbody><tr><th scope="row">Module assembly</th><td>Epoxying the cells and welding the nickel links</td></tr><tr><th scope="row">Fusible links</th><td>Testing</td></tr><tr><th scope="row">Single module</th><td>Charging and discharging</td></tr><tr><th scope="row">Full pack</th><td>Charging and discharging</td></tr><tr><th scope="row">Car</th><td>Battery installation</td></tr></tbody>
+    </table></div></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap next">
+    <a class="btn back" href="formula.html">Return to Formula SAE</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Meghan Castro</strong><br>
+      Mechanical Engineering, Colorado School of Mines
+    </div>
+    <div>
+      <a href="mailto:meghan_castro@mines.edu">meghan_castro@mines.edu</a><br>
+      <a href="https://www.linkedin.com/in/meghan-castro">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

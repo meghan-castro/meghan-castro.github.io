@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brake Rotor Failure Analysis | Meghan Castro</title>
+<meta name="description" content="Root cause analysis of a failed cast iron brake rotor on MF12, by Meghan Castro.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/menu.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/popup.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Meghan Castro</a>
+    <nav aria-label="Main">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="menu" id="menu">
+        <div>
+          <a class="top" href="projects.html">Projects</a>
+          <ul>
+            <li><a href="emf1-battery.html">EMF1 Battery Housing</a></li>
+            <li><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></li>
+            <li><a href="mandalorian.html">Mandalorian</a></li>
+            <li><a href="brake-rotor.html" aria-current="page">Brake Rotor Failure Analysis</a></li>
+            <li><a href="weed-blaster.html">The Weed Blaster</a></li>
+            <li><a href="generator.html">Hand-Crank Powered Generator</a></li>
+            <li><a href="mf12.html#uprights">MF12 Front Uprights</a></li>
+            <li><a href="rc-truck.html">RC Truck Drag Racing</a></li>
+            <li><a href="cfd.html">Flow Simulations</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="formula.html">Formula SAE</a>
+          <ul>
+            <li><a href="mf11.html">MF11</a></li>
+            <li><a href="mf12.html">MF12</a></li>
+            <li><a href="mf13.html">MF13</a></li>
+            <li><a href="emf1.html">EMF1</a></li>
+            <li><a href="formula.html#mf14">MF14</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="about.html">About Me</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="title deep">
+  <div class="wrap two">
+    <div>
+      <h1>Brake Rotor Failure Analysis</h1>
+    </div>
+    <img class="pair-img" src="img/rotor-pair.jpg" width="1142" height="860" alt="A whole brake rotor beside a shattered one on a wooden bench">
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Project Overview</h2><div class="two">
+      <div><p>One of MF12's new cast iron brake rotors fractured during testing, before competition. I conducted the root cause analysis, which led the team to identify the material used in the previous rotors and to change the manufacturing process.</p></div>
+      <div><figure class="mid"><img src="img/rotor-hub.jpg" width="1000" height="750" loading="lazy" alt="Two hands holding pieces of a broken rotor beside the front hub"><figcaption>Fractured Rotor at the Front Hub</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Original Design</h2>
+    <div class="two top">
+      <div>
+      <p>The team designs and machines its own rotors. For MF12, the team ordered 7 in cast iron round bar and cut each rotor blank from it on a horizontal bandsaw. These cuts were not straight, which left each blank much thicker on one side. Each blank was then turned to its final thickness on a high-speed Turnmaster lathe. Finally, a waterjet cut the profile, with a flat plate used as a soft jaw to locate and hold the cast iron.</p>
+      <p>This manufacturing method had several prevalent sources of error. The surface finish from the bandsaw and lathe, the kerf of the waterjet and the inconsistency of the waterjet itself introduced additional flaws into a design that was already sensitive to stress concentrations.</p>
+      <p>The rotors were designed for a clamping force of 2529 lbf with a minimum factor of safety (FOS) of 1.4. One of the four fractured at the edge of a cutout.</p></div>
+      <div><dl class="facts pairs"><div><dt>2529 lbf</dt><dd>design clamping force</dd></div><div><dt>1.4</dt><dd>minimum factor of safety</dd></div><div><dt>1 of 4</dt><dd>rotors failed</dd></div><div><dt>6</dt><dd>types of tests</dd></div></dl></div>
+    </div><div class="row second" style="--n: 2; --r: 2 / 1">
+      <figure><img src="img/rotor-facing.jpg" width="1000" height="750" loading="lazy" alt="Round bar being faced on a lathe"><figcaption>Facing the Stock on a Lathe</figcaption></figure>
+      <figure><img src="img/rotor-waterjet.jpg" width="936" height="624" loading="lazy" alt="Round disc on the bed of a waterjet"><figcaption>Waterjet Setup</figcaption></figure>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Comparative Testing</h2>
+    <p>The previous rotors, made from an undocumented material, had run without failure for many years. The MF12 brakes lead had been advised to use cast iron and was told that previous cars had used it. I compared the old rotors with the new cast iron rotors through a series of mechanical, thermal and material tests.</p>
+    <div class="spec fit"><table>
+      <thead><tr><th scope="col">Test</th><th scope="col">New Rotor</th><th scope="col">Old Rotor</th></tr></thead>
+      <tbody><tr><th scope="row">Impact</th><td data-l="New rotor">Shattered</td><td data-l="Old rotor">Bent</td></tr><tr><th scope="row">Thermal cycling</th><td data-l="New rotor">More brittle, broke more easily</td><td data-l="Old rotor">Barely changed</td></tr><tr><th scope="row">Spark test</th><td data-l="New rotor">Few sparks, short and white</td><td data-l="Old rotor">Many sparks, long and orange</td></tr><tr><th scope="row">Surface flatness</th><td data-l="New rotor">Some areas off by over 0.01 in</td><td data-l="Old rotor">Not measured</td></tr><tr><th scope="row">Fracture surface</th><td data-l="New rotor">Signs of brittle failure</td><td data-l="Old rotor">Signs of ductile failure</td></tr></tbody>
+    </table></div>
+    <p style="margin-top:22px">The impact test showed the clearest difference between the two materials. When struck, the old rotor bent, while the cast iron rotor shattered. Dye penetrant testing revealed surface cracks, which were far more prevalent on the cast iron rotors than on the old rotors.</p>
+    <div class="row keep center" style="--n: 2; --r: 9 / 16">
+      <figure><div class="clip"><video data-clip muted loop playsinline preload="none" width="720" height="1280" poster="video/spark-cast-iron.jpg" aria-label="Cast iron held to a belt grinder, giving off a few short sparks"><source src="video/spark-cast-iron.mp4" type="video/mp4"></video></div><figcaption>Spark Test of Cast Iron</figcaption></figure>
+      <figure><div class="clip"><video data-clip muted loop playsinline preload="none" width="720" height="1280" poster="video/spark-old.jpg" aria-label="Old rotor held to a belt grinder, giving off long orange sparks"><source src="video/spark-old.mp4" type="video/mp4"></video></div><figcaption>Spark Test of the Old Rotor</figcaption></figure>
+    </div>
+  </div>
+</section><section class="band deep">
+  <div class="wrap">
+    <h2 class="sect">Root Cause</h2>
+    <div class="two top">
+      <div>
+      <p>The test results showed that the old rotors were not cast iron, which explains why a new rotor fractured during testing when the old rotors never had.</p>
+      <p>The new rotor was out of flatness tolerance. This manufacturing error, combined with uneven pressure from the calipers, loaded the two sides of the rotor unequally. The result was a bending moment in addition to the braking torque, with a stress concentration at the edge of a cutout. When we added uneven brake pressure to the finite element analysis (FEA), the peak stress moved to the same edge where the rotor had fractured.</p>
+      <p>The more ductile old rotors could deform under this load, while the brittle cast iron could not and shattered. Material selection, geometry and machining each contributed to the failure.</p></div>
+      <div><figure><img class="crop dye" src="img/rotor-dye-close.jpg" width="1000" height="1333" loading="lazy" alt="Rotor with red dye showing a crack running between two slots"><figcaption>Dye Penetrant Revealing a Crack Between Two Slots</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Corrective Actions</h2>
+    <div class="two top">
+      <div>
+      <p>We replaced all four rotors with 4130 steel, which costs less, is what we suspect the previous rotors were made of and is a material the team has more experience machining. Steel has a lower friction coefficient and heat capacity than cast iron, but the simulated peak temperature only increased from 371 °C to 381 °C.</p>
+      <p>The waterjet was also replaced by a manual mill and a computer numerical control (CNC) mill. On the manual mill, the stock was faced and then drilled so that it could be bolted to a fixture plate. The fixture plate was then placed in the CNC mill, where the rotors were cut out using tabs and additional step clamps. The new rotors had a better surface finish, improved dimensional accuracy and even, symmetrical wear.</p></div>
+      <div><figure><img class="crop" src="img/rotor-new.jpg" width="900" height="1327" loading="lazy" alt="Two finished steel rotors on a wooden bench"><figcaption>Completed 4130 Steel Rotors</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Lessons Learned</h2>
+    <div class="solo">
+      
+      <div><p>This investigation reinforced the importance of defining design requirements early and verifying the material and manufacturing process against them after every change. It also demonstrated the value of direct communication between designers and machinists, which became the role of the <a href="mf12.html">manufacturing subsystem</a>.</p></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap next">
+    <a class="btn back" href="projects.html">Return to All Projects</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Meghan Castro</strong><br>
+      Mechanical Engineering, Colorado School of Mines
+    </div>
+    <div>
+      <a href="mailto:meghan_castro@mines.edu">meghan_castro@mines.edu</a><br>
+      <a href="https://www.linkedin.com/in/meghan-castro">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

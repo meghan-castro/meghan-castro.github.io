@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RC Truck Drag Racing | Meghan Castro</title>
+<meta name="description" content="Modeling and modifying a 1/6 scale RC truck for a 175 ft drag race.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/menu.js" defer></script>
+<script src="js/slides.js" defer></script>
+<script src="js/popup.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="index.html">Meghan Castro</a>
+    <nav aria-label="Main">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="menu" id="menu">
+        <div>
+          <a class="top" href="projects.html">Projects</a>
+          <ul>
+            <li><a href="emf1-battery.html">EMF1 Battery Housing</a></li>
+            <li><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></li>
+            <li><a href="mandalorian.html">Mandalorian</a></li>
+            <li><a href="brake-rotor.html">Brake Rotor Failure Analysis</a></li>
+            <li><a href="weed-blaster.html">The Weed Blaster</a></li>
+            <li><a href="generator.html">Hand-Crank Powered Generator</a></li>
+            <li><a href="mf12.html#uprights">MF12 Front Uprights</a></li>
+            <li><a href="rc-truck.html" aria-current="page">RC Truck Drag Racing</a></li>
+            <li><a href="cfd.html">Flow Simulations</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="formula.html">Formula SAE</a>
+          <ul>
+            <li><a href="mf11.html">MF11</a></li>
+            <li><a href="mf12.html">MF12</a></li>
+            <li><a href="mf13.html">MF13</a></li>
+            <li><a href="emf1.html">EMF1</a></li>
+            <li><a href="formula.html#mf14">MF14</a></li>
+          </ul>
+        </div>
+        <div>
+          <a class="top" href="about.html">About Me</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="title deep">
+  <div class="wrap two">
+    <div>
+      <h1>RC Truck Drag Racing</h1>
+    </div>
+    <img src="img/rc-truck.jpg" width="1100" height="924" alt="Stripped down RC truck chassis with blue shocks">
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Project Overview</h2>
+    <div class="solo">
+      
+      <div><p>This project was part of Introduction to Automotive Design, a class on the fundamentals of vehicle design such as the road load equation, weight transfer, traction limits and gear ratio selection. To apply these concepts, our team of four modeled and optimized a 1/6 scale truck for a 175 ft drag race.</p>
+      <p>I wrote the MATLAB simulation and helped disassemble, modify and race the truck. We timed the truck after each modification and compared the results with the predictions of the simulation.</p></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Simulation</h2>
+    <div class="two top">
+      <div>
+      <p>I wrote a MATLAB simulation that solves the road load equation at each time step over the run. It limits the tractive force to the lower of motor power and tire grip, and it accounts for aerodynamic drag, rolling resistance, weight transfer and wheel inertia.</p>
+      <p>To characterize the truck, we weighed it at each wheel, calculated the center of gravity height from a second weighing on an incline and measured the frontal area by tracing a scaled photo.</p>
+      <p>The model showed that the truck was traction limited for roughly the first 3 seconds and power limited after that, which identified gearing and drag as areas for improvement. In the distance plot, the orange line marks 175 ft.</p></div>
+      <div><figure class="flip graphs"><div class="slides" role="group" aria-label="Simulation graphs">
+      <div class="strip"><img data-caption="Simulated Distance Over Time" src="img/rc-position-2.jpg" width="672" height="428" loading="lazy" alt="Plot of distance against time crossing 175 feet at about 4.3 seconds">
+        <img data-caption="Simulated Velocity Over Time" src="img/rc-velocity-2.jpg" width="686" height="437" loading="lazy" alt="Plot of velocity against time, rising to about 19.4 meters per second at 3.2 seconds and then constant">
+        <img data-caption="Simulated Acceleration Over Time" src="img/rc-acceleration-2.jpg" width="1727" height="1100" loading="lazy" alt="Plot of acceleration against time, falling from 6.3 to 5.6 meters per second squared and dropping to zero at 3.2 seconds">
+        <img data-caption="Power Limits Over Time" src="img/rc-power-2.jpg" width="1801" height="1147" loading="lazy" alt="Plot of power against time, with the powertrain limit leveling off at 2.3 horsepower and true power at the wheels at 2.0 horsepower">
+        <img data-caption="Simulated Run Time Against Tire Radius in Meters" src="img/rc-tire-2.jpg" width="1795" height="1143" loading="lazy" alt="Plot of run time against tire radius, with the shortest time of 4.237 seconds at about 0.091 meters"></div>
+    </div><figcaption>Simulated Distance Over Time</figcaption></figure></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Results by Modification</h2>
+    <div class="stack"><figure><img src="img/rc-mass.jpg" width="1400" height="888" loading="lazy" alt="Graph of simulated run time against mass, with the shortest time at 9.675 kilograms"><figcaption>Simulated Run Time Against Mass in Kilograms</figcaption></figure></div>
+    <p>The model predicted the shortest run time at a mass of 9.675 kg, which suggested adding weight to improve traction. We tested this by securing steel inside the frame, but the truck was slower, so we removed it.</p>
+    <div class="spec slim mid keep"><table>
+      <thead><tr><th scope="col">Change</th><th scope="col">Best 175 ft Time</th></tr></thead>
+      <tbody><tr><th scope="row">Stock configuration</th><td>4.217 s</td></tr><tr><th scope="row">Body shell removed to reduce drag</th><td>4.177 s</td></tr><tr><th scope="row">Gear ratio from 8.22 to 6.5</th><td>3.936 s</td></tr><tr><th scope="row">Weight reduced from 9.42 kg to 9.07 kg</th><td>3.883 s</td></tr><tr><th scope="row">Batteries fully charged to 12.6 V</th><td><strong>3.731 s</strong></td></tr></tbody>
+    </table></div>
+  </div>
+</section><section class="band deep">
+  <div class="wrap">
+    <h2 class="sect">Race Day</h2>
+    <div class="solo">
+      
+      <div><p>The parking lot was dusty, which caused wheelspin at the start. Our three runs took 3.971, 4.012 and 3.927 seconds. We performed a burnout before the third run to clean the tires, and it was our fastest of the day.</p><p>The model correctly identified gearing and drag as the areas to improve, but its recommendation to add weight did not hold in testing. It also did not account for track conditions or battery charge, which we identified only through physical testing.</p></div>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Team Members</h2>
+    <p>The team members were Meghan Castro, Austin Witman, Nathan Vikhman and Colin Thomas.</p>
+  </div>
+</section><section class="band">
+  <div class="wrap next">
+    <a class="btn back" href="projects.html">Return to All Projects</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Meghan Castro</strong><br>
+      Mechanical Engineering, Colorado School of Mines
+    </div>
+    <div>
+      <a href="mailto:meghan_castro@mines.edu">meghan_castro@mines.edu</a><br>
+      <a href="https://www.linkedin.com/in/meghan-castro">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
