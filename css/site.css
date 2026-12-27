@@ -418,7 +418,6 @@ main:has(.wide) .title + .band { padding-bottom: 26px; }
   .flow > figure { float: right; width: calc(50% - 32px); margin: 0 0 14px 64px; }
 }
 main:has(.wide) .spec + .after { margin: 14px 0 0; }
-@media (min-width: 901px) { .title .two:not(.large, .about) > img.helmet { max-height: 356px; margin-right: 96px; } }
 /* click-through on a project page */
 .flip .slides { margin-bottom: 0; }
 .flip .strip img { width: 100%; height: auto; max-width: none; }
@@ -441,7 +440,6 @@ main .compare .clip .over:not(.opening *, .projects *) { position: absolute; top
 .compare .clip:has(input:focus-visible) { outline: 3px solid var(--sky); outline-offset: 2px; }
 .compare .tag { position: absolute; left: 17px; bottom: 17px; padding: 3px 10px; border-radius: 12px; background: rgb(6 26 69 / .78); color: #fff; font-size: 14px; font-weight: 400; line-height: 1.3; }
 .compare .right { left: auto; right: 17px; }
-@media (min-width: 901px) { .title .two:has(> .helmet) > div { margin-left: 24px; } }
 .mid { max-width: 440px; }
 @media (min-width: 901px) { .title .two:not(.large, .about) > img.pair-img { max-height: 400px; } }
 /* The Weed Blaster title picture, 0.5 in shorter (asked by meghan) */
@@ -722,11 +720,6 @@ main img:is([src*="mando-cad"], [src*="mando-cam"], [src*="mando-sim-crop"]) { o
   main .band .two > div > figure:only-child > img[src*="rotor-new"] { aspect-ratio: 5 / 4 !important; }
   main .band .two > div > figure:only-child > img[src*="mando-cad"] { object-fit: contain !important; }
 }
-/* Mandalorian title: picture 0.5 in to the right of the title */
-@media (min-width: 721px) {
-  .title .two:has(> img.helmet) { grid-template-columns: max-content max-content; justify-content: start; gap: 48px; }
-  .title .two:not(.large, .about):has(> img.helmet) > img.helmet { margin: 0; justify-self: start; }
-}
 /* Brake rotor page: table closer to the paragraph above it */
 .band > .wrap > p:has(+ .spec.fit) { margin-bottom: 14px; }
 .band > .wrap > p + .spec.fit { margin-top: 14px; }
@@ -737,7 +730,6 @@ main img:is([src*="mando-cad"], [src*="mando-cam"], [src*="mando-sim-crop"]) { o
 /* Every header without a full width photo fades to near black on the left, same as the battery page */
 .title.deep { --x: 74%; --lit: #4c78cf; background: linear-gradient(to right, #040a1c, rgb(5 12 34 / .94) 26%, rgb(6 16 46 / .55) 50%, rgb(6 22 60 / 0) 78%), radial-gradient(ellipse 55% 90% at var(--x) 44%, var(--lit), #1f459c 52%, #0a2358 100%); }
 .title.deep:has(.about) { --lit: #24499b; }
-.title.deep:has(img[src*="helmet.jpg"]) { --x: 52%; --lit: #1f459c; }
 @media (max-width: 900px) { .title.deep { background: linear-gradient(to bottom, #040a1c, rgb(5 12 34 / .9) 26%, rgb(6 22 60 / 0) 80%), radial-gradient(ellipse 90% 55% at 55% 66%, var(--lit), #1f459c 52%, #0a2358 100%); } }
 /* Generator page: half the normal gap between the overview and Drivetrain Design */
 main > .title ~ .band.half { padding-bottom: clamp(6px, 1.1vw, 14px); }
@@ -815,5 +807,5 @@ main > .title.deep:first-child > .wrap { --pad: clamp(16px, 3vw, 40px); --most: 
   .title.deep .two:not(.about, #x) h1 { width: auto; }
 }
 /* large monitors: the picture gets more of the width */
-@media (min-width: 1440px) and (min-height: 800px) { .title.deep .two:not(.about, .large, .wide, :has(> .helmet)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
+@media (min-width: 1440px) and (min-height: 800px) { .title.deep .two:not(.about, .large, .wide) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
 @media (max-aspect-ratio: 1/1) { .opening.carback.cad { background: linear-gradient(to bottom, #040a1c, rgb(5 12 34 / .9) 26%, rgb(6 22 60 / 0) 80%), radial-gradient(ellipse 90% 55% at 55% 66%, #4c78cf, #1f459c 52%, #0a2358 100%); } }
