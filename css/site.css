@@ -769,3 +769,51 @@ html { --bar: #3d64ad; --bar-on: var(--deep); --rail: #e6edf9; }
 /* the bar dims together with the page behind an open picture */
 html:has(dialog[open]) { --bar: #34549a; --rail: #1b2a4d; }
 .jobs-pop { --bar: #3d64ad; --rail: #e6edf9; }
+/* Every header fills exactly one screen below the top bar; the white part starts when you scroll.
+   svh is the height with the phone browser's toolbars showing */
+:root { --fill: calc(100vh - 72px); }
+@supports (height: 1svh) { :root { --fill: calc(100svh - 72px); } }
+main > :is(.opening, .opening.still, .opening.carback, .opening.carback.cad, .title):first-child { box-sizing: border-box; min-height: var(--fill); }
+main > .title.deep:first-child { display: grid; align-items: center; }
+main > .title.deep:first-child > .wrap { --pad: clamp(16px, 3vw, 40px); --most: calc(var(--fill) - 2 * var(--pad)); padding-block: var(--pad); }
+@media (min-width: 721px) {
+  .title .two:not(.large, .about, .wide) > img:not(.bare) { max-height: min(var(--most), 640px); }
+  .title .two:not(.large, .about) > img.helmet { max-height: min(var(--most), 560px); }
+  .title .two:not(.large, .about) > img[src$="weed-blaster.jpg"] { max-height: min(var(--most), 640px); }
+  .title .two.wide > img { width: auto; max-width: min(860px, 100%); max-height: var(--most); justify-self: end; }
+  .title .two.about > img { max-height: var(--most); object-fit: cover; }
+}
+/* upright screens: the photo keeps its width and stands under the title, fading into the dark, so that the car is not cut off */
+@media (max-aspect-ratio: 1/1) {
+  .opening:is(.still, .carback:not(.cad)) { background: linear-gradient(to bottom, #040a1c, #0a2358); }
+  .opening:is(.still, .carback:not(.cad)) > img { inset: auto 0 0 0; height: 66%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%); mask-image: linear-gradient(to bottom, transparent, #000 26%); }
+  .opening:is(.still, .carback:not(.cad))::after { background: linear-gradient(to top, rgb(6 22 60 / .45), rgb(6 22 60 / 0) 40%); }
+  .opening.still { align-items: start; }
+  .opening.still .wrap { padding-block: clamp(28px, 6vw, 96px) 24px; }
+}
+@media (max-width: 720px) {
+  .title.deep .two:not(.about) > img:not(.bare) { max-height: calc(var(--fill) - 215px); }
+  /* About Me: the photo stands beside the title, with the text below, so that it all fits on one screen */
+  .title.deep .two.about { display: block; }
+  .title.deep .two.about > img { float: left; width: clamp(120px, var(--fill) - 392px, 165px); height: auto; margin: 0 20px 18px 0; }
+  .title.deep .two.about h1 { padding-top: 8px; font-size: 36px; }
+  .title.deep .two.about p { margin-top: 12px; font-size: 17px; line-height: 1.5; }
+  .title.deep .two.about h1 + p { clear: both; margin-top: 0; }
+}
+/* phones held sideways */
+@media (max-height: 500px) and (min-width: 561px) {
+  main > .title.deep:first-child > .wrap { --pad: 14px; }
+  .title .two.about p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+  .title .two.about h1 { font-size: 34px; }
+  .opening:not(.still, .carback) .wrap { padding-top: 60px; }
+}
+/* tablets held upright: title above a larger picture */
+@media (min-width: 721px) and (max-aspect-ratio: 1/1) {
+  .title.deep .two:not(.about, #x) { grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 32px; }
+  .title.deep .two:not(.about, #x) > div { margin-left: 0; }
+  .title.deep .two:not(.about, #x) > img { justify-self: start; margin: 0; width: auto; max-width: 100%; max-height: min(var(--fill) - 300px, 720px); }
+  .title.deep .two:not(.about, #x) h1 { width: auto; }
+}
+/* large monitors: the picture gets more of the width */
+@media (min-width: 1440px) and (min-height: 800px) { .title.deep .two:not(.about, .large, .wide, :has(> .helmet)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
+@media (max-aspect-ratio: 1/1) { .opening.carback.cad { background: linear-gradient(to bottom, #040a1c, rgb(5 12 34 / .9) 26%, rgb(6 22 60 / 0) 80%), radial-gradient(ellipse 90% 55% at 55% 66%, #4c78cf, #1f459c 52%, #0a2358 100%); } }
