@@ -5,7 +5,18 @@
 <title>EMF1 Motor Output Shaft | Meghan Castro</title>
 <meta name="description" content="Motor output shaft, gear ratio and sprocket for the first electric Mines Formula SAE car.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="css/site.css?v=a87a0b88">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meghan Castro">
+<meta property="og:title" content="EMF1 Motor Output Shaft | Meghan Castro">
+<meta property="og:description" content="Motor output shaft, gear ratio and sprocket for the first electric Mines Formula SAE car.">
+<meta property="og:url" content="http://meghancastro.com/emf1-powertrain.html">
+<meta property="og:image" content="http://meghancastro.com/img/share/emf1-powertrain.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/site.css?v=4cfdab58">
 <script src="js/menu.js?v=482bc18a" defer></script>
 <script src="js/popup.js?v=513b8141" defer></script>
 </head>
@@ -60,9 +71,15 @@
     <h2 class="sect">Project Overview</h2>
     <div class="solo">
       
-      <div><p>The motor output shaft couples EMF1's electric motor to the chain drive. It transmits the full motor torque to an 11-tooth drive sprocket, which turns a 50-tooth sprocket on the rear axle at a final drive ratio of 4.55:1.</p>
-      <p>The project progressed through four phases. I first used OptimumLap, a lap time simulation tool, to find the final drive ratio that produces the fastest lap, then selected sprockets that achieve a ratio close to that optimum within the packaging limits of the car. Next, I measured one of the existing motor sprockets as the reference for our own. Finally, I verified the strength of the shaft with finite element analysis (FEA).</p></div>
+      <div><p>The motor output shaft couples EMF1's electric motor to the chain drive. It transmits the full motor torque to an 11-tooth drive sprocket, which turns a 50-tooth sprocket on the rear axle at a final drive ratio of 4.55:1.</p></div>
     </div>
+    <dl class="strip-facts"><div><dt>Role</dt><dd>Simulation and shaft analysis</dd></div><div><dt>Team</dt><dd>18-person powertrain team</dd></div><div><dt>Dates</dt><dd>2026 to Present</dd></div><div><dt>Result</dt><dd>Final drive ratio of 4.55:1</dd></div></dl>
+  </div>
+</section>
+<section class="band steps-band">
+  <div class="wrap">
+    <h2 class="sect">Design Process</h2>
+    <ol class="process"><li><h3>Gear Ratio</h3><p>I simulated lap times in OptimumLap to find the fastest final drive ratio.</p></li><li><h3>Sprocket Selection</h3><p>I selected sprockets close to that ratio within the packaging limits of the car.</p></li><li><h3>Measurement</h3><p>I measured an existing motor sprocket as the reference for our own.</p></li><li><h3>Verification</h3><p>I verified the strength of the shaft with finite element analysis (FEA).</p></li></ol>
   </div>
 </section><section class="band">
   <div class="wrap">
@@ -86,7 +103,7 @@
     <p>The shaft is made from AISI 8620 steel. I performed FEA on it to determine the stresses from the motor torque and the chain tension, which act at the same time.</p>
     <div class="two top level"><div><h3 class="sub" style="margin-top:0">FEA Setup</h3>
     <p>The torque was applied to the cylindrical face that mounts onto the motor, because the reaction to the motor's applied torque is what places the shaft in torsion. At the opposite end, the tensioned chain pulls on the sprocket. I modeled this load as the 5397&nbsp;N chain force on the sprocket mounting face, tangent to the face and in the direction of the axle sprocket. The chain force also bends the shaft, so the model captures combined torsion and bending.</p>
-    <p>The mesh shown is from the updated shaft model, which is fixed at the flange bolt holes and loaded at the sprocket seat. The stress results on this page are from the previous model.</p></div><div><figure><img src="img/shaft-mesh-2.png" width="1232" height="922" loading="lazy" alt="Meshed model of the motor output shaft with fixtures at the flange bolt holes and loads on the sprocket seat"><figcaption>Mesh of the Updated Shaft Model</figcaption></figure></div></div>
+    <p>The mesh shown is from the updated shaft model, which is fixed at the flange bolt holes and loaded at the sprocket seat. The stress results on this page are from the previous model.</p></div><div><figure><img src="img/shaft-labels.jpg" width="1960" height="1050" loading="lazy" alt="Meshed model of the motor output shaft, labeled with the fixed flange bolt holes and the chain force on the sprocket seat"><figcaption>Labeled Mesh of the Updated Shaft Model</figcaption></figure></div></div>
     <h3 class="sub">Endurance Limit</h3>
     <p>The shaft rotates while the chain pulls in a constant direction, so each point on its surface alternates between tension and compression with every revolution. The shaft must therefore be designed against fatigue, which means that the stress must remain below the endurance limit, the stress a material can withstand for an almost infinite number of cycles.</p>
     <p>I calculated the endurance limit with the C-factor method. The endurance limit, S<sub>e</sub>&prime;, of a material is a published value found by consistent lab testing. For this steel, annealed AISI 8620, it is approximately 43 ksi. The method multiplies that value by a series of correction factors to estimate the endurance limit of the actual part, S<sub>e</sub>:</p>
@@ -99,7 +116,20 @@
     <h3 class="sub">FEA Results</h3>
     <p>The image at the top of this page shows the resulting von Mises stress distribution. The highest stresses occur at the changes in cross section and on the sprocket mounting face. The maximum stress is 14.0 ksi, which meets the design limit. Compared with the yield strength of 55 ksi, this gives an FOS of 3.9 against yielding. Compared with the calculated endurance limit of 26.8 ksi, the FOS is 1.9 against fatigue, which conservatively treats the entire stress as fully reversed.</p>
   </div>
-</section><section class="band">
+</section><section class="band kit-band">
+  <div class="wrap">
+    <h2 class="sect">Tools and Skills</h2>
+    <div class="kit"><div><h3>Tools</h3><ul><li>SolidWorks</li><li>OptimumLap</li><li>Optical comparator</li></ul></div><div><h3>Skills</h3><ul><li>Lap time simulation</li><li>Finite element analysis</li><li>Fatigue analysis</li><li>Reverse engineering</li></ul></div></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2 class="sect">Lessons Learned</h2>
+    <div class="solo"><div><p>The best value from a simulation is not always one that fits in the car, so the final ratio balances lap time with packaging.</p>
+      <p>Changing the sprocket from part of the shaft to a separate part improved its tolerance and allowed a smaller bearing. This reinforced the importance of considering the manufacturing method during design.</p></div></div>
+  </div>
+</section>
+<section class="band">
   <div class="wrap next">
     <a class="btn back" href="projects.html">Return to All Projects</a>
   </div>
