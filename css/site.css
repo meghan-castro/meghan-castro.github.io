@@ -895,3 +895,10 @@ main > .title ~ .band.half:has(.strip-facts) { padding-bottom: clamp(28px, 3vw, 
   .resume-pop .top .btn { padding: 0 14px; }
   .resume-pop img { width: calc(100% + 40px); margin: 0 -20px; }
 }
+
+/* design process steps side by side: the number, title and text of each step are centered over each other */
+@media (min-width: 901px) {
+  .process li { padding: 0 18px; text-align: center; }
+  .process li::before { margin: 0 auto; }
+  .process li:not(:last-child)::after { left: calc(50% + 20px); right: calc(20px - 50%); }
+}
