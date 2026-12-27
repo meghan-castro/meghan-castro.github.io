@@ -988,3 +988,8 @@ footer { border-top: 0; }
   .projects .slides .prev::before { left: 12px; }
   .projects .slides .next::before { left: 8px; }
 }
+
+/* top bar: the name lines up with the big name on the home page, near the left edge of the screen; the menu mirrors it on the right */
+body > header .wrap { width: calc(100% - 2 * clamp(20px, 2.5vw, 48px)); }
+.name { margin-left: -2px; }
+.opening:not(.still, .carback) .pause { right: clamp(20px, 2.5vw, 48px); }
