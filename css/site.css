@@ -956,3 +956,6 @@ main .title ~ .band:has(+ .band > .wrap > .jobs) { padding-bottom: 46px; }
   .kit.all > div:nth-child(2) { border-top: 0; }
 }
 @media (max-width: 340px) { .kit.all ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* the cowboy hat picture keeps the hat and face in view */
+.row img[src*="fishing-selfie"] { object-position: 50% 58%; }
