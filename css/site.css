@@ -821,13 +821,14 @@ main > .title.deep:first-child > .wrap { --pad: clamp(16px, 3vw, 40px); --most: 
 .kit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 2px solid var(--deep); border-radius: 6px; overflow: hidden; }
 .kit > div + div { border-left: 1px solid var(--line); }
 .kit h3 { margin: 0; padding: 9px 24px; background: var(--deep); color: #fff; font-size: 20px; font-weight: 700; line-height: 1.4; }
-.kit ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 0; padding: 14px 24px 16px; list-style: none; }
-.kit li { margin: 0; font-size: 18px; line-height: 1.4; }
+/* real columns, so an item on two lines leaves no gap beside it */
+.kit ul { columns: 2; column-gap: 24px; margin: 0; padding: 14px 24px 10px; list-style: none; }
+.kit li { margin: 0; padding-bottom: 6px; break-inside: avoid; font-size: 18px; line-height: 1.4; }
 @media (max-width: 900px) {
   .strip-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip-facts div:nth-child(odd) { border-left: 0; }
   .strip-facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .kit ul { grid-template-columns: minmax(0, 1fr); }
+  .kit ul { columns: 1; }
 }
 @media (max-width: 560px) {
   .strip-facts div { padding: 11px 14px 12px; }
@@ -937,11 +938,11 @@ main .title ~ .band:has(+ .band > .wrap > .jobs) { padding-bottom: 46px; }
 .kit.all > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
 
 @media (max-width: 720px) {
-  .kit.all ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
-  .kit.all > div:last-child ul { grid-template-columns: minmax(0, 1fr); }
+  .kit.all ul { columns: 2; column-gap: 16px; }
+  .kit.all > div:last-child ul { columns: 1; }
   .kit.all > div:nth-child(2) { border-top: 0; }
 }
-@media (max-width: 340px) { .kit.all ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 340px) { .kit.all ul { columns: 1; } }
 
 /* the cowboy hat picture keeps the hat and face in view */
 .row img[src*="fishing-selfie"] { object-position: 50% 58%; }
