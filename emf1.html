@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=428f98b3">
+<link rel="stylesheet" href="css/site.css?v=03923f75">
 <script src="js/menu.js?v=482bc18a" defer></script>
 <script src="js/site.js?v=3115b7c3" defer></script>
 <script src="js/slides.js?v=2c3409da" defer></script>
@@ -88,7 +88,7 @@
             <img src="img/cards/housing-2.jpg" width="1200" height="900" loading="lazy" alt="CAD model of the redesigned battery housing with five upright slots on one level"></div>
         </div>
         <h3><a href="emf1-battery.html">EMF1 Battery Housing</a></h3>
-        <p>I redesigned the high voltage battery housing to package five modules within a modified chassis and comply with Formula SAE rules. The new layout is 3.75 in shorter and 400 g lighter.</p>
+        <p>I redesigned the high voltage battery housing to package five modules within a modified chassis and comply with Formula SAE rules. The new layout is 3.75 in shorter and 400 g lighter.</p>
       </article><article>
         <div class="slides one"><div class="strip"><img src="img/shaft-stress-card-3.jpg" width="2400" height="1800" loading="lazy" alt="Stress plot of a motor output shaft, mostly blue"></div></div>
         <h3><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></h3>
@@ -112,8 +112,8 @@
     <div class="solo">
       
       <div>
-        <p>To discharge the module at a controlled current, I rewired an AC load bank by removing the relays and reconfiguring the resistors to set the load resistance. We stepped the current from 30 A to 172 A, or 43 A per cell, which is about 96% of the cell's 45 A rating.</p>
-        <p>We then used the load bank to evaluate forced air cooling. After a 20 second discharge at 172 A, the temperature in the closed box rose from 29 °C to 38 °C over an hour without reaching steady state. With the fans on, the module peaked at about 33.5 °C and then gradually cooled. The fan test started about 2 °C warmer.</p>
+        <p>To discharge the module at a controlled current, I rewired an AC load bank by removing the relays and reconfiguring the resistors to set the load resistance. We stepped the current from 30 A to 172 A, or 43 A per cell, which is about 96% of the cell's 45 A rating.</p>
+        <p>We then used the load bank to evaluate forced air cooling. After a 20 second discharge at 172 A, the temperature in the closed box rose from 29 °C to 38 °C over an hour without reaching steady state. With the fans on, the module peaked at about 33.5 °C and then gradually cooled. The fan test started about 2 °C warmer.</p>
       </div>
     </div>
     <div class="two gap bigplot"><figure><img class="crop bank" src="img/load-bank.jpg" width="900" height="1200" loading="lazy" alt="Opened load bank showing its original relays and wiring"><figcaption>Unmodified Load Bank in AC Configuration</figcaption></figure><figure class="flip plots"><div class="slides" role="group" aria-label="Module temperature plots">
@@ -127,7 +127,7 @@
     <div class="two top">
       <div>
       <p>Each cell connects to the busbar through a thin nickel fusible link. If a cell shorts internally, the cells in parallel with it discharge into the fault. The link then melts and isolates the shorted cell.</p>
-      <p>The cells are rated for 45 A. Each link must carry that current continuously and still open quickly under a fault, so we targeted a maximum continuous current of about 80 A. The links currently pass at every current level required for Formula SAE technical inspection.</p></div>
+      <p>The cells are rated for 45 A. Each link must carry that current continuously and still open quickly under a fault, so we targeted a maximum continuous current of about 80 A. The links currently pass at every current level required for Formula SAE technical inspection.</p></div>
       <div><figure class="tall crop-link"><div class="clip"><video data-clip="always" muted loop playsinline preload="none" width="1080" height="960" poster="video/fusible-link-2.jpg" aria-label="Slow motion of a thin metal link glowing red and breaking between two copper blocks"><source src="video/fusible-link-2.mp4" type="video/mp4"></video></div><figcaption>Fusible Link Test</figcaption></figure></div>
     </div>
   </div>

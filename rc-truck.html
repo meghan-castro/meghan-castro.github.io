@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=428f98b3">
+<link rel="stylesheet" href="css/site.css?v=03923f75">
 <script src="js/menu.js?v=482bc18a" defer></script>
 <script src="js/slides.js?v=2c3409da" defer></script>
 <script src="js/popup.js?v=97875e35" defer></script>
@@ -72,16 +72,16 @@
     <h2 class="sect">Project Overview</h2>
     <div class="solo">
       
-      <div><p>This project was part of Introduction to Automotive Design, a class on the fundamentals of vehicle design such as the road load equation, weight transfer, traction limits and gear ratio selection. To apply these concepts, our team of four modeled and optimized a 1/6 scale truck for a 175 ft drag race.</p>
+      <div><p>This project was part of Introduction to Automotive Design, a class on the fundamentals of vehicle design such as the road load equation, weight transfer, traction limits and gear ratio selection. To apply these concepts, our team of four modeled and optimized a 1/6 scale truck for a 175 ft drag race.</p>
       <p>I wrote the MATLAB simulation and helped disassemble, modify and race the truck. We timed the truck after each modification and compared the results with the predictions of the simulation.</p></div>
     </div>
-    <dl class="strip-facts"><div><dt>Role</dt><dd>Simulation, modification and racing</dd></div><div><dt>Team</dt><dd>4 students</dd></div><div><dt>Dates</dt><dd>Spring 2026</dd></div><div><dt>Result</dt><dd>4.217 s to 3.731 s over 175 ft</dd></div></dl>
+    <dl class="strip-facts"><div><dt>Role</dt><dd>Simulation, modification and racing</dd></div><div><dt>Team</dt><dd>4 students</dd></div><div><dt>Dates</dt><dd>Spring 2026</dd></div><div><dt>Result</dt><dd>4.217 s to 3.731 s over 175 ft</dd></div></dl>
   </div>
 </section>
 <section class="band steps-band">
   <div class="wrap">
     <h2 class="sect">Design Process</h2>
-    <ol class="process"><li><h3>Model</h3><p>I wrote a MATLAB simulation of the 175 ft run.</p></li><li><h3>Measurement</h3><p>We measured the weight, center of gravity and frontal area of the truck.</p></li><li><h3>Modification</h3><p>We changed the drag, gearing and weight, and timed the truck after each change.</p></li><li><h3>Race Day</h3><p>We raced the truck and compared the results with the model.</p></li></ol>
+    <ol class="process"><li><h3>Model</h3><p>I wrote a MATLAB simulation of the 175 ft run.</p></li><li><h3>Measurement</h3><p>We measured the weight, center of gravity and frontal area of the truck.</p></li><li><h3>Modification</h3><p>We changed the drag, gearing and weight, and timed the truck after each change.</p></li><li><h3>Race Day</h3><p>We raced the truck and compared the results with the model.</p></li></ol>
   </div>
 </section><section class="band">
   <div class="wrap">
@@ -90,7 +90,7 @@
       <div>
       <p>I wrote a MATLAB simulation that solves the road load equation at each time step over the run. It limits the tractive force to the lower of motor power and tire grip, and it accounts for aerodynamic drag, rolling resistance, weight transfer and wheel inertia.</p>
       <p>To characterize the truck, we weighed it at each wheel, calculated the center of gravity height from a second weighing on an incline and measured the frontal area by tracing a scaled photo.</p>
-      <p>The model showed that the truck was traction limited for roughly the first 3 seconds and power limited after that, which identified gearing and drag as areas for improvement. In the distance plot, the orange line marks 175 ft.</p></div>
+      <p>The model showed that the truck was traction limited for roughly the first 3 seconds and power limited after that, which identified gearing and drag as areas for improvement. In the distance plot, the orange line marks 175 ft.</p></div>
       <div><figure class="flip graphs"><div class="slides" role="group" aria-label="Simulation graphs">
       <div class="strip"><img data-caption="Simulated Distance Over Time" src="img/rc-position-2.jpg" width="672" height="428" loading="lazy" alt="Plot of distance against time crossing 175 feet at about 4.3 seconds">
         <img data-caption="Simulated Velocity Over Time" src="img/rc-velocity-2.jpg" width="686" height="437" loading="lazy" alt="Plot of velocity against time, rising to about 19.4 meters per second at 3.2 seconds and then constant">
@@ -104,10 +104,10 @@
   <div class="wrap">
     <h2 class="sect">Results by Modification</h2>
     <div class="stack"><figure><img src="img/rc-mass.jpg" width="1400" height="888" loading="lazy" alt="Graph of simulated run time against mass, with the shortest time at 9.675 kilograms"><figcaption>Simulated Run Time Against Mass in Kilograms</figcaption></figure></div>
-    <p>The model predicted the shortest run time at a mass of 9.675 kg, which suggested adding weight to improve traction. We tested this by securing steel inside the frame, but the truck was slower, so we removed it.</p>
+    <p>The model predicted the shortest run time at a mass of 9.675 kg, which suggested adding weight to improve traction. We tested this by securing steel inside the frame, but the truck was slower, so we removed it.</p>
     <div class="spec slim mid keep"><table>
-      <thead><tr><th scope="col">Change</th><th scope="col">Best 175 ft Time</th></tr></thead>
-      <tbody><tr><th scope="row">Stock configuration</th><td>4.217 s</td></tr><tr><th scope="row">Body shell removed to reduce drag</th><td>4.177 s</td></tr><tr><th scope="row">Gear ratio from 8.22 to 6.5</th><td>3.936 s</td></tr><tr><th scope="row">Weight reduced from 9.42 kg to 9.07 kg</th><td>3.883 s</td></tr><tr><th scope="row">Batteries fully charged to 12.6 V</th><td><strong>3.731 s</strong></td></tr></tbody>
+      <thead><tr><th scope="col">Change</th><th scope="col">Best 175 ft Time</th></tr></thead>
+      <tbody><tr><th scope="row">Stock configuration</th><td>4.217 s</td></tr><tr><th scope="row">Body shell removed to reduce drag</th><td>4.177 s</td></tr><tr><th scope="row">Gear ratio from 8.22 to 6.5</th><td>3.936 s</td></tr><tr><th scope="row">Weight reduced from 9.42 kg to 9.07 kg</th><td>3.883 s</td></tr><tr><th scope="row">Batteries fully charged to 12.6 V</th><td><strong>3.731 s</strong></td></tr></tbody>
     </table></div>
   </div>
 </section><section class="band deep">

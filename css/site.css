@@ -920,3 +920,14 @@ main > .title ~ .band.half:has(.strip-facts) { padding-bottom: clamp(28px, 3vw, 
   .title.deep .two.about .cv { gap: 6px; top: calc(var(--pic) - 62px); }
   .title.deep .two.about .cv .btn { min-height: 36px; }
 }
+
+/* even gaps: a last paragraph adds no space of its own, and every overview keeps the page's normal gap below it */
+.band > .wrap > p:last-child, .band > .wrap > .solo:last-child > :last-child > p:last-child, .band > .wrap > .solo:last-child > p:last-child { margin-bottom: 0; }
+main:has(.eq) .title + .band.band { padding-bottom: 44px; }
+main > .title ~ .band.half:has(.strip-facts).band { padding-bottom: clamp(40px, 5vw, 64px); }
+/* the number columns need room on tablets */
+@media (min-width: 721px) and (max-width: 1160px) { .facts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; } }
+/* the Weed Blaster title keeps clear of its picture on small laptops */
+@media (min-width: 721px) and (max-width: 1240px) { .title .two:has(> .cadhero) h1 { max-width: 6.2em; } }
+.band > .wrap > .two:last-child > div > p:last-child { margin-bottom: 0; }
+main .title ~ .band:has(+ .band > .wrap > .jobs) { padding-bottom: 46px; }

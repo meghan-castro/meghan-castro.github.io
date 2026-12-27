@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=428f98b3">
+<link rel="stylesheet" href="css/site.css?v=03923f75">
 <script src="js/menu.js?v=482bc18a" defer></script>
 <script src="js/popup.js?v=97875e35" defer></script>
 </head>
@@ -81,7 +81,7 @@
     <div class="solo"><div>
       <p>I simulated supersonic flow over a 2D wedge at deflection angles of 15°, 30° and 45° and at Mach 2 and Mach 4, then compared the results with oblique shock theory.</p>
       <p>At shallow angles, the oblique shock remains attached to the tip. Beyond the maximum deflection angle, which is 23° at Mach 2 and 39° at Mach 4, it detaches and forms a bow shock that significantly increases wave drag. The simulation correctly predicted attachment or detachment in all six cases, and the attached shock angles were within 1° of theory.</p>
-      <p>At Mach 4, increasing the angle from 30° to 45° detached the shock and raised wave drag from 1043 N to 3269 N.</p></div></div><dl class="facts"><div><dt>6 of 6</dt><dd>shocks predicted correctly</dd></div><div><dt>1°</dt><dd>or less from theory on shock angle</dd></div></dl><div class="row second" style="--n: 3; --r: 1.92">
+      <p>At Mach 4, increasing the angle from 30° to 45° detached the shock and raised wave drag from 1043 N to 3269 N.</p></div></div><dl class="facts"><div><dt>6 of 6</dt><dd>shocks predicted correctly</dd></div><div><dt>1°</dt><dd>or less from theory on shock angle</dd></div></dl><div class="row second" style="--n: 3; --r: 1.92">
       <figure><img src="img/cfd-wedge-15.jpg" width="1270" height="631" loading="lazy" alt="Mach number, pressure and temperature plots for a 15 degree wedge at Mach 2 and Mach 4"><figcaption>Mach 2 and Mach 4 at 15°</figcaption></figure>
       <figure><img src="img/cfd-wedge-30.jpg" width="1270" height="631" loading="lazy" alt="Mach number, pressure and temperature plots for a 30 degree wedge at Mach 2 and Mach 4"><figcaption>Mach 2 and Mach 4 at 30°</figcaption></figure>
       <figure><img src="img/cfd-wedge-45.jpg" width="1270" height="631" loading="lazy" alt="Mach number, pressure and temperature plots for a 45 degree wedge at Mach 2 and Mach 4"><figcaption>Mach 2 and Mach 4 at 45°</figcaption></figure>
@@ -92,17 +92,16 @@
     <h2 class="sect">Heat Sink Fin Study</h2>
     <div class="two top">
       <div>
-      <p>This study modeled an aluminum heat sink on a 30 W chip, cooled by air at 8 m/s. Adding fins increases the surface area for convection, but beyond a certain density the fins restrict airflow and the peak temperature rises.</p>
-      <p>Trent Pierce and I ran the SolidWorks CFD for five fin arrays. Increasing from 1 fin to 81 reduced the peak temperature from 264 °C to 79 °C. With 144 fins, the air between the inner rows nearly stopped, which limited convection and raised the peak temperature to 131 °C. Basic fin theory did not predict this reversal because it assumes that every fin receives the same airflow.</p></div>
+      <p>This study modeled an aluminum heat sink on a 30 W chip, cooled by air at 8 m/s. Adding fins increases the surface area for convection, but beyond a certain density the fins restrict airflow and the peak temperature rises.</p>
+      <p>Trent Pierce and I ran the SolidWorks CFD for five fin arrays. Increasing from 1 fin to 81 reduced the peak temperature from 264 °C to 79 °C. With 144 fins, the air between the inner rows nearly stopped, which limited convection and raised the peak temperature to 131 °C. Basic fin theory did not predict this reversal because it assumes that every fin receives the same airflow.</p></div>
       <div><div class="spec keep"><table>
       <thead><tr><th scope="col">Fins</th><th scope="col">Peak Temperature</th></tr></thead>
-      <tbody><tr><th scope="row">1 × 1</th><td>264 °C</td></tr><tr><th scope="row">3 × 3</th><td>174 °C</td></tr><tr><th scope="row">6 × 6</th><td>98 °C</td></tr><tr><th scope="row">9 × 9</th><td><strong>79 °C</strong></td></tr><tr><th scope="row">12 × 12</th><td>131 °C</td></tr></tbody>
+      <tbody><tr><th scope="row">1 × 1</th><td>264 °C</td></tr><tr><th scope="row">3 × 3</th><td>174 °C</td></tr><tr><th scope="row">6 × 6</th><td>98 °C</td></tr><tr><th scope="row">9 × 9</th><td><strong>79 °C</strong></td></tr><tr><th scope="row">12 × 12</th><td>131 °C</td></tr></tbody>
     </table></div></div>
     </div><div class="row" style="--n: 2; --r: 16 / 9">
       <figure><img src="img/fins-temp.jpg" width="1300" height="390" loading="lazy" alt="Side view of three hot fins with a warm plume behind them"><figcaption>Temperature with 3 × 3 Fins</figcaption></figure>
       <figure><img src="img/fins-vel.jpg" width="1300" height="764" loading="lazy" alt="Top view of air speed around a small group of fins"><figcaption>Air Speed with 3 × 3 Fins</figcaption></figure>
-    </div><h3 class="sub">Team Members</h3>
-    <p>This study was completed by Meghan Castro, Kathryn Fix and Trent Pierce.</p>
+    </div>
   </div>
 </section><section class="band kit-band">
   <div class="wrap">
@@ -117,6 +116,11 @@
   </div>
 </section>
 <section class="band">
+  <div class="wrap">
+    <h2 class="sect">Team Members</h2>
+    <p>The heat sink fin study was completed by Meghan Castro, Kathryn Fix and Trent Pierce.</p>
+  </div>
+</section><section class="band">
   <div class="wrap next">
     <a class="btn back" href="projects.html">Return to All Projects</a>
   </div>
