@@ -16,11 +16,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=4cfdab58">
+<link rel="stylesheet" href="css/site.css?v=767aa100">
 <script src="js/menu.js?v=482bc18a" defer></script>
 <script src="js/site.js?v=3115b7c3" defer></script>
 <script src="js/slides.js?v=2c3409da" defer></script>
-<script src="js/popup.js?v=513b8141" defer></script>
+<script src="js/popup.js?v=97875e35" defer></script>
 </head>
 <body>
 <header>
@@ -68,7 +68,7 @@
       <h1>About Me</h1>
       <p>My name is Meghan Castro, and I am a mechanical engineering student at the Colorado School of Mines, finishing my B.S. in May 2027 and my M.S. in May 2028.</p>
       <p>I enjoy hands-on engineering and plan to pursue a career in prototyping and test engineering, with a particular interest in fluid mechanics. I especially value taking a design from concept through manufacturing and testing.</p>
-      <p class="cv"><a class="btn" href="files/Meghan-Castro-Resume.pdf" target="_blank" rel="noopener">View Resume</a></p>
+      <p class="cv"><a class="btn" href="files/Meghan-Castro-Resume.pdf" target="_blank" rel="noopener" data-opens="resume" aria-haspopup="dialog">View Resume</a></p>
     </div>
   </div>
 </section>
@@ -85,6 +85,7 @@
       <article class="job"><h3>Teaching Assistant</h3><p class="when">March 2024 to Present</p><p class="org">Brown Machine Shop and Labriola Innovation Hub | Golden, CO</p><ul><li>Maintain a productive and safe learning environment.</li><li>Assist with machine assembly and calibration, and establish machine-specific standards.</li><li>Lead teaching assistant in the Brown Machine Shop since March 2024. Labriola Innovation Hub from May 2025 to May 2026.</li></ul></article>
     </div>
     <p class="view-more"><button type="button" class="btn" data-opens="more-jobs" aria-haspopup="dialog">Additional Work Experience</button></p>
+    <dialog class="jobs-pop resume-pop" id="resume" aria-labelledby="resume-t"><div class="top"><h2 class="t" id="resume-t">Resume</h2><a class="btn" href="files/Meghan-Castro-Resume.pdf" target="_blank" rel="noopener">Open in New Tab</a><button type="button" class="shut" aria-label="Close"></button></div><img src="img/resume.png" width="1700" height="2200" loading="lazy" alt="Resume of Meghan Castro. The PDF, with text that can be selected, opens in a new tab with the button above."></dialog>
     <dialog class="jobs-pop" id="more-jobs" aria-label="Additional work experience">
       <div class="top"><p class="t">Additional Work Experience</p><button type="button" class="shut" aria-label="Close"></button></div>
       <article class="job"><h3>Contract Manufacturing Engineer</h3><p class="when">August 2024 to May 2025</p><p class="org">ISA Ice Co. | Golden, CO</p><ul><li>Provided design for manufacturing recommendations.</li><li>Coordinated part production and process selection.</li><li>Applied lean manufacturing techniques and streamlined inventory management.</li></ul></article>

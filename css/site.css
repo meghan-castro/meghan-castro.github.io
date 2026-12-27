@@ -880,3 +880,18 @@ main > .title ~ .band.half:has(.strip-facts) { padding-bottom: clamp(28px, 3vw, 
   .title.deep .two.about .cv .btn { padding: 0 12px; }
 }
 .cv .btn { white-space: nowrap; }
+
+/* resume popup: the page as a picture, with a button for the PDF */
+.resume-pop { width: min(920px, calc(100vw - 32px)); }
+.resume-pop .top { gap: 16px; }
+.resume-pop .top .t { margin-right: auto; }
+.resume-pop .top .btn { min-height: 44px; margin: 0; padding: 0 18px; border: 1px solid rgb(255 255 255 / .55); background: rgb(6 26 69 / .85); white-space: nowrap; }
+.resume-pop .top .btn:hover { background: var(--night); border-color: #fff; }
+.resume-pop { padding-bottom: 0; }
+.resume-pop img { display: block; width: calc(100% + 72px); max-width: none; height: auto; margin: 0 -36px; }
+@media (max-width: 720px) {
+  .resume-pop .top { gap: 12px; }
+  .resume-pop .top .t { font-size: 22px; }
+  .resume-pop .top .btn { padding: 0 14px; }
+  .resume-pop img { width: calc(100% + 40px); margin: 0 -20px; }
+}

@@ -1,5 +1,5 @@
 // Pictures open large when clicked. In a click-through frame, the arrows also work in the popup.
-// Buttons with data-opens="id" open the dialog with that id.
+// Buttons and links with data-opens="id" open the dialog with that id.
 (function () {
   function closeOnBackdrop(d) {
     d.addEventListener('click', function (e) { if (e.target === d) { d.close(); } });
@@ -15,7 +15,13 @@
   document.querySelectorAll('[data-opens]').forEach(function (b) {
     var d = document.getElementById(b.getAttribute('data-opens'));
     closeOnBackdrop(d);
-    b.addEventListener('click', function () { d.showModal(); d.scrollTop = 0; });
+    b.addEventListener('click', function (e) {
+      // A link keeps its normal behavior when it is opened with a modifier key.
+      if (b.href && (e.ctrlKey || e.metaKey || e.shiftKey)) { return; }
+      e.preventDefault();
+      d.showModal();
+      d.scrollTop = 0;
+    });
     d.querySelector('.shut').addEventListener('click', function () { d.close(); });
   });
 
