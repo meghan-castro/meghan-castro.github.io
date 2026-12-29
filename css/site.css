@@ -1065,7 +1065,7 @@ main .band .two + .two { margin-top: 44px; }
   main .band .steps > .two:has(img[src*="mando-cad"]) { grid-template-columns: minmax(0, 1fr) 360px !important; }
 }
 main .band .steps > .two:not(.sect) + p { margin-top: 24px; }
-main .band .steps > p:not(.sect) + .row { margin-top: 32px; }
+main .band .steps > .two + .row { margin-top: 32px; }
 
 /* Phone menu: ten projects fit above the browser's toolbar */
 @media (max-width: 720px) and (max-height: 700px) { .menu a { min-height: 36px; } }
