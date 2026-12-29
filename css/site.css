@@ -1087,8 +1087,9 @@ main .band .steps figure > img[src*="mando-op1"]:not(#x) { aspect-ratio: 5 / 4 !
 .deep .btn:focus-visible { outline-color: #fff; }
 
 /* EMF1: old and new rear suspension side by side, and the inverter packaging view */
-main .band .row.susp figure > img:not(#x) { aspect-ratio: 4 / 3 !important; object-fit: cover; object-position: 50% 0; }
-main .band .row.susp figure > img[src$="rear-suspension.jpg"]:not(#x) { object-position: 50% 24%; }
+main .band .row.susp figure > img:not(#x) { aspect-ratio: 1312 / 987 !important; object-fit: cover; object-position: 50% 0; }
+main .band .row.susp figure > img[src$="rear-suspension.jpg"]:not(#x) { aspect-ratio: 1072 / 1066 !important; }
+@media (min-width: 721px) { .row.susp { grid-template-columns: 1.3293fr 1.0056fr; } }
 main .band figure > img[src*="inverter-volume"]:not(#x) { object-fit: cover; object-position: 50% 74%; }
 main .band .spec + p.after { margin-top: 28px; }
 /* buttons on phones */

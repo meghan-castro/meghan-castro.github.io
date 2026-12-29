@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=e0013ca4">
+<link rel="stylesheet" href="css/site.css?v=42f98b4f">
 <script src="js/menu.js?v=482bc18a" defer></script>
 <script src="js/site.js?v=11ebf45a" defer></script>
 <script src="js/slides.js?v=2c3409da" defer></script>
@@ -108,7 +108,7 @@
       <div><figure><img src="img/inverter-volume.jpg" width="1050" height="1032" loading="lazy" alt="Side view of the rear of EMF1 with the shroud in light gray around the inverter, battery housing and motor"><figcaption>Shroud Around the Inverter, Battery and Motor</figcaption></figure></div>
     </div><div class="spec"><table>
       <thead><tr><th scope="col">Requirement</th><th scope="col">Reason</th></tr></thead>
-      <tbody><tr><th scope="row">Keep all components and cables inside the rollover protection envelope</th><td>Formula SAE rules require this for the high voltage system.</td></tr><tr><th scope="row">Keep the inverter below the shoulder strap mount</th><td>This mount sets the upper limit of the allowed volume.</td></tr><tr><th scope="row">Remove the battery through the bottom of the car</th><td>The seat opening narrows quickly, the seat and firewall are difficult to install, and the pack is heavy.</td></tr><tr><th scope="row">Leave the inverter installed when the battery is removed</th><td>The inverter is liquid cooled, so it cannot be uninstalled with every battery removal.</td></tr><tr><th scope="row">Route three 70 mm² cables from the inverter to the motor</th><td>The minimum bend radius of each cable is three times its diameter.</td></tr><tr><th scope="row">Keep the motor above the battery housing</th><td>The motor cannot be lowered to create more room for the cables.</td></tr></tbody>
+      <tbody><tr><th scope="row">Keep all components and cables inside the rollover protection envelope</th><td>Formula SAE rules require this for the high voltage system.</td></tr><tr><th scope="row">Keep the inverter below the shoulder strap mount</th><td>This mount sets the upper limit of the allowed volume.</td></tr><tr><th scope="row">Remove the battery through the bottom of the car</th><td>The seat opening narrows quickly, the seat and firewall are difficult to install, and the pack is heavy.</td></tr><tr><th scope="row">Leave the inverter installed when the battery is removed</th><td>The inverter is liquid cooled, so it cannot be uninstalled with every battery removal.</td></tr><tr><th scope="row">Route three 70 mm² cables from the inverter to the motor</th><td>The minimum bend radius of each cable is four times its diameter.</td></tr><tr><th scope="row">Keep the motor above the battery housing</th><td>The motor cannot be lowered to create more room for the cables.</td></tr></tbody>
     </table></div>
     <p class="after">With these requirements and the size of the inverter, the car could not be packaged. To solve this, I extended the wheelbase by 2 in. The entire extension is in the rear of the car, because the front of the chassis is unchanged from MF12.</p>
     <p>The suspension nodes are imported from a spreadsheet of OptimumK points, and every subsystem references the chassis. I modified the chassis CAD and its references, moved the suspension nodes manually and updated all of the geometry sketches that the subsystems are based on. The extension solved the packaging problem and should also make the drivetrain easier to assemble.</p>
@@ -147,7 +147,7 @@
       <div>
       <p>Each cell connects to the busbar through a thin nickel fusible link. If a cell shorts internally, the cells in parallel with it discharge into the fault. The link then melts and isolates the shorted cell.</p>
       <p>The cells are rated for 45 A. Each link must carry that current continuously and still open quickly under a fault, so we targeted a maximum continuous current of about 80 A. The links currently pass at every current level required for Formula SAE technical inspection.</p>
-      <p>The video shows a preliminary test. The test setup and the link manufacturing have both been updated since then. Accurate slots were very difficult to make, because few tools can cut nickel strip this thin.</p></div>
+      <p>The video shows a preliminary test of a cut link. Nickel is so malleable that scissors bend the 0.8 mm strip more than they cut it, which is not consistent enough for a fusible link. The links are now bent with a custom jig, and the test setup has also been updated.</p></div>
       <div><figure class="tall crop-link"><div class="clip"><video data-clip="always" muted loop playsinline preload="none" width="1080" height="960" poster="video/fusible-link-2.jpg" aria-label="Slow motion of a thin metal link glowing red and breaking between two copper blocks"><source src="video/fusible-link-2.mp4" type="video/mp4"></video></div><figcaption>Preliminary Fusible Link Test</figcaption></figure></div>
     </div><div class="spec"><table>
       <thead><tr><th scope="col">Test Setup Update</th><th scope="col">Reason</th></tr></thead>
@@ -159,10 +159,10 @@
     <h2 class="sect">Rear Suspension Redesign</h2>
       <p>EMF1 required changes to the rear suspension geometry. I managed this project and directed my team toward a solution that met the requirements of the drivetrain, chassis and suspension within our time and budget. Teammates completed the CAD and hand calculations.</p>
       <p>In its original forward position, the pushrod would have hit the driveshaft. Our first solution was to swap the left and right uprights, which angled the pushrod rearward and allowed us to reuse the existing <span class="nb">A-arm</span>s. This decision was made before the chassis redesign was far enough along to verify it, and we later found that the pushrod still passed through the driveshaft.</p>
-      <p>Shortening the pushrod would have required new uprights and <span class="nb">A-arm</span> ends, and Formula SAE rules did not allow us to move any chassis tubes. Instead, the team added a cross tube to the chassis where the springs will mount. The new spring location is much higher than the original, which provides clearance for the full range of motion of the driveshaft and keeps it below the angle at which it would fail catastrophically.</p>
+      <p>Shortening the pushrod would have required new uprights and <span class="nb">A-arm</span> ends. Moving the chassis tubes was not an option either, because they already complied with Formula SAE rules and any other position would have violated them. Instead, the team added a cross tube to the chassis where the springs will mount. The new spring location is much higher than the original, which provides clearance for the full range of motion of the driveshaft and keeps it below the angle at which it would fail catastrophically.</p>
     <div class="row susp" style="--n: 2; --r: 4 / 3">
       <figure><img src="img/rear-suspension-old.jpg" width="1312" height="990" loading="lazy" alt="CAD of one rear corner of the car, with the pushrod angled rearward beside the driveshaft and a low spring"><figcaption>First Redesign with the Pushrod Angled Rearward</figcaption></figure>
-      <figure><img src="img/rear-suspension.jpg" width="1314" height="1106" loading="lazy" alt="CAD of the same corner with the spring mounted high above the driveshaft"><figcaption>New Spring Location, Bellcrank Not Shown</figcaption></figure>
+      <figure><img src="img/rear-suspension.jpg" width="1072" height="1066" loading="lazy" alt="CAD of the same corner with the spring mounted high above the driveshaft"><figcaption>New Spring Location, Bellcrank Not Shown</figcaption></figure>
     </div>
   </div>
 </section><section class="band">
