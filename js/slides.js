@@ -1,6 +1,6 @@
 // Several pictures in one frame: arrows, swipe and a counter.
-// On project pages the arrows sit on either side of the caption, which changes with the picture.
-// On project cards they sit at the end of the title line.
+// The arrows sit on either side of the caption, which changes with the picture.
+// Project cards have no caption, so there they sit on either side of the title.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.slides:not(.one)').forEach(function (box) {
@@ -23,7 +23,6 @@
     } else {
       line.className = 'title-line';
       title.parentNode.insertBefore(line, title);
-      line.appendChild(title);
     }
 
     function show(i) {
@@ -44,16 +43,10 @@
         show(next);
         strip.scrollTo({ left: next * strip.clientWidth, behavior: jump ? 'instant' : 'smooth' });
       });
-      home.appendChild(b);
-    }
-    var home = line;
-    if (!caption) {
-      home = document.createElement('div');
-      home.className = 'arrows';
-      line.appendChild(home);
+      line.appendChild(b);
     }
     arrow('prev', 'Previous', -1);
-    if (words) { line.appendChild(words); }
+    line.appendChild(words || title);
     arrow('next', 'Next', 1);
     // Nothing covers the axes of a graph, so its counter sits below the caption.
     (/graphs|plots/.test(box.parentNode.className) ? box.parentNode : box).appendChild(count);
