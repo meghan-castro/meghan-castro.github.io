@@ -16,8 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=cd50270f">
+<link rel="stylesheet" href="css/site.css?v=e63a6274">
 <script src="js/menu.js?v=482bc18a" defer></script>
+<script src="js/site.js?v=3115b7c3" defer></script>
 <script src="js/slides.js?v=2c3409da" defer></script>
 <script src="js/popup.js?v=97875e35" defer></script>
 </head>
@@ -85,14 +86,26 @@
       <div><figure><img src="img/driving.jpg" width="1100" height="710" loading="lazy" alt="Meghan in a white helmet in the driver's seat, giving two thumbs up"><figcaption>In the Driver's Seat</figcaption></figure></div>
     </div><div class="row" style="--n: 3; --r: 4 / 3">
       <figure><img src="img/mf11-rear-uprights.jpg" width="1200" height="900" loading="lazy" alt="Two machined aluminum uprights on a workbench"><figcaption>Finished Rear Uprights</figcaption></figure>
-      <figure class="flip fill" style="--r: 4 / 3"><div class="slides" role="group" aria-label="Drivetrain parts">
-      <div class="strip"><img data-caption="Drivetrain Components, My First Ever CNC Parts" src="img/mf11-drivetrain.jpg" width="1100" height="714" loading="lazy" alt="Two machined aluminum brackets">
-        <img data-caption="Upper Differential Mounts" src="img/mf11-diff.jpg" width="1100" height="714" loading="lazy" alt="Two aluminum differential mounts with bearings"></div>
-    </div><figcaption>Drivetrain Components, My First Ever CNC Parts</figcaption></figure>
-      <figure class="flip fill" style="--r: 4 / 3"><div class="slides" role="group" aria-label="Centerlock nut">
-      <div class="strip"><img data-caption="Centerlock Nut in the CNC Mill" src="img/mf11-nut-mill.jpg" width="1200" height="900" loading="lazy" alt="Threaded nut held in a vise inside the CNC mill">
-        <img data-caption="Titanium Centerlock Nut" src="img/mf11-nut-close.jpg" width="1100" height="825" loading="lazy" alt="Threaded ring with a dark finish"></div>
-    </div><figcaption>Centerlock Nut in the CNC Mill</figcaption></figure>
+      <figure><img src="img/mf11-drivetrain.jpg" width="1100" height="714" loading="lazy" alt="Two machined aluminum brackets"><figcaption>Drivetrain Components, My First Ever CNC Parts</figcaption></figure>
+      <figure><img src="img/mf11-diff.jpg" width="1100" height="714" loading="lazy" alt="Two aluminum differential mounts with bearings"><figcaption>Upper Differential Mounts</figcaption></figure>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
+    <h2 class="sect">Manufacturing Mistakes</h2>
+    <div class="two top">
+      <div><h3>Centerlock Nuts</h3>
+      <p>The centerlock wheel nuts were originally titanium. In the computer-aided design (CAD) model, the inner diameter was set to the major diameter of the threads instead of the minor diameter. The team lacked training in design for manufacturing (DFM), and there was not enough communication between the design and manufacturing teams to catch the error before machining.</p>
+      <p>As a result, the crests of the machined threads were flat, and the nuts did not have enough contact area with the spindles. The nuts and spindles galled, and the nuts had to be cut off.</p></div>
+      <div><figure class="low flip fill" style="--r: 5 / 4"><div class="slides" role="group" aria-label="Centerlock nut">
+      <div class="strip"><img data-caption="Titanium Centerlock Nut" src="img/mf11-nut-close.jpg" width="1100" height="825" loading="lazy" alt="Threaded ring with a dark finish">
+        <img data-caption="Centerlock Nut in the CNC Mill" src="img/mf11-nut-mill.jpg" width="1200" height="900" loading="lazy" alt="Threaded nut held in a vise inside the CNC mill"></div>
+    </div><figcaption>Titanium Centerlock Nut</figcaption></figure></div>
+    </div><div class="two top">
+      <div><h3>Rear Upright Press Fit</h3>
+      <p>When I first machined the rear uprights, I was told to use a 0.004 in press fit. I made a go/no-go gauge and checked each bore with a bore gauge after every pass as I reduced the stock to leave. The specified interference was far too large. It created so much friction that the wheels could not be rotated by hand once they were mounted on the car, and the uprights became extremely hot after driving.</p>
+      <p>After the wheel nut was cut off, I tried to press the spindles out of the uprights, first with an arbor press and then with a hydraulic press, so that I could remove the excess material and improve the fit. The bearings would not release, so I cut the upright apart with hacksaws, a drill and a Dremel to save the spindle. The video shows the moment the spindle could finally be rotated by hand.</p></div>
+      <div><figure class="pin-fit"><div class="clip"><video data-clip="always" muted loop playsinline preload="none" width="900" height="720" poster="video/upright-cut.jpg" aria-label="Hand turning a spindle inside a rear upright that has been cut open and is held in a vise"><source src="video/upright-cut.mp4" type="video/mp4"></video></div><figcaption>Spindle Rotating by Hand in the Cut Upright</figcaption></figure></div>
     </div>
   </div>
 </section><section class="band kit-band">
@@ -104,7 +117,8 @@
 <section class="band">
   <div class="wrap">
     <h2 class="sect">Lessons Learned</h2>
-    <div class="solo"><div><p>MF11 taught me to program and operate a CNC mill on parts that the car depended on. It also showed me how much of the car relied on very few machinists, so I focused on training more of them the following year.</p></div></div>
+    <div class="solo"><div><p>MF11 taught me to program and operate a CNC mill on parts that the car depended on. It also showed me how much of the car relied on very few machinists, so I focused on training more of them the following year.</p>
+      <p>The centerlock nuts and the rear uprights taught me the importance of teaching DFM, understanding what our machines and machinists are capable of, and communicating how manufacturing needs the CAD to be modeled. For example, the diameter of a threaded bore should be set to the minor diameter of the threads, not the major diameter. I then taught these lessons to my new members and the rest of the team.</p></div></div>
   </div>
 </section>
 <section class="band">

@@ -1044,3 +1044,5 @@ main .stages .strip .was ~ .on, main .stages .strip .on:has(~ .was) { animation:
 @media (min-width: 600px) { .projects.just-two { grid-template-columns: repeat(2, minmax(0, 460px)); justify-content: center; } }
 @media (min-width: 1000px) { .projects.just-two { column-gap: 48px; } }
 @media (max-width: 720px) { main .two + p { margin-top: 26px; } }
+main .band .two + .two { margin-top: 44px; }
+@media (min-width: 901px) { main .band .two:not(.gap, .level) > div > .low.flip:only-child:not(.graphs, .plots) > .slides { aspect-ratio: 3 / 2 !important; } }
