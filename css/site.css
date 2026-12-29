@@ -1039,3 +1039,7 @@ main .stages .strip .was ~ .on, main .stages .strip .on:has(~ .was) { animation:
   main .band .steps > .two:not(.gap):has(> div:last-child > figure.stages:only-child) { grid-template-columns: minmax(0, 1fr) 390px; }
   .stages { margin-right: 0; }
 }
+
+/* Two cards on their own: a little larger than the three per row, centered */
+@media (min-width: 600px) { .projects.just-two { grid-template-columns: repeat(2, minmax(0, 460px)); justify-content: center; } }
+@media (min-width: 1000px) { .projects.just-two { column-gap: 48px; } }
