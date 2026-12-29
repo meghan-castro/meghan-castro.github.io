@@ -1060,12 +1060,16 @@ main .band .two + .two { margin-top: 44px; }
 .twin .slides .count { right: 13px; bottom: 13px; }
 @media (max-width: 480px) { .twin { gap: 12px; } }
 @media (min-width: 901px) {
-  main .band .steps > .two:has(> div:first-child > .twin) { grid-template-columns: 440px minmax(0, 1fr); }
+  main .band .steps > .two:has(img[src*="mando-op1"]) { grid-template-columns: 360px minmax(0, 1fr) !important; }
   main .band .steps > .two:has(> div:last-child > .twin) { grid-template-columns: minmax(0, 1fr) 440px; }
   main .band .steps > .two:has(img[src*="mando-cad"]) { grid-template-columns: minmax(0, 1fr) 360px !important; }
 }
 main .band .steps > .two:not(.sect) + p { margin-top: 24px; }
 main .band .steps > .two + .row { margin-top: 32px; }
+main .band img[src*="mando-op1"] { object-position: 50% 100%; }
 
 /* Phone menu: ten projects fit above the browser's toolbar */
 @media (max-width: 720px) and (max-height: 700px) { .menu a { min-height: 36px; } }
+
+/* Slideshow: room for two caption lines on phones, so the page does not move between steps */
+@media (max-width: 480px) { .stages figcaption { min-height: 2.9em; } }
