@@ -1091,6 +1091,8 @@ main .band .row.susp figure > img:not(#x) { aspect-ratio: 1312 / 987 !important;
 main .band .row.susp figure > img[src$="rear-suspension.jpg"]:not(#x) { aspect-ratio: 1072 / 1066 !important; }
 @media (min-width: 721px) { .row.susp { grid-template-columns: 1.3293fr 1.0056fr; } }
 main .band figure > img[src*="inverter-volume"]:not(#x) { object-fit: cover; object-position: 50% 74%; }
+main .band .row.shroud figure > img:not(#x) { aspect-ratio: 3 / 2 !important; }
+main .band .row.shroud + .spec { margin-top: 36px; }
 main .band .spec + p.after { margin-top: 28px; }
 /* buttons on phones */
 @media (max-width: 480px) {
