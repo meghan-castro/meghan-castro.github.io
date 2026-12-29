@@ -1046,3 +1046,26 @@ main .stages .strip .was ~ .on, main .stages .strip .on:has(~ .was) { animation:
 @media (max-width: 720px) { main .two + p { margin-top: 26px; } }
 main .band .two + .two { margin-top: 44px; }
 @media (min-width: 901px) { main .band .two:not(.gap, .level) > div > .low.flip:only-child:not(.graphs, .plots) > .slides { aspect-ratio: 3 / 2 !important; } }
+
+/* Mandalorian page: the pictures end level with the text beside them */
+.twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.twin figure { margin: 0; max-width: none; }
+.twin figure > img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.twin .slides button { width: 36px; height: 36px; margin-top: -18px; }
+.twin .slides button::before { top: 12px; width: 9px; height: 9px; }
+.twin .slides .prev { left: 13px; }
+.twin .slides .next { right: 13px; }
+.twin .slides .prev::before { left: 14px; }
+.twin .slides .next::before { left: 10px; }
+.twin .slides .count { right: 13px; bottom: 13px; }
+@media (max-width: 480px) { .twin { gap: 12px; } }
+@media (min-width: 901px) {
+  main .band .steps > .two:has(> div:first-child > .twin) { grid-template-columns: 440px minmax(0, 1fr); }
+  main .band .steps > .two:has(> div:last-child > .twin) { grid-template-columns: minmax(0, 1fr) 440px; }
+  main .band .steps > .two:has(img[src*="mando-cad"]) { grid-template-columns: minmax(0, 1fr) 360px !important; }
+}
+main .band .steps > .two:not(.sect) + p { margin-top: 24px; }
+main .band .steps > p:not(.sect) + .row { margin-top: 32px; }
+
+/* Phone menu: ten projects fit above the browser's toolbar */
+@media (max-width: 720px) and (max-height: 700px) { .menu a { min-height: 36px; } }

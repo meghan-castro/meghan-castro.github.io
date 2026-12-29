@@ -1,13 +1,12 @@
 // Progress pictures: every step sits in the same place and fades into the next.
-// Starts by itself while it is on screen; the arrows, steps and Pause button take over.
+// Plays by itself while it is on screen. After an arrow, a step or a swipe it waits a little, then goes on.
 (function () {
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.stages').forEach(function (fig) {
     var box = fig.querySelector('.slides');
     var pics = [].slice.call(fig.querySelectorAll('.strip img'));
     var bar = fig.querySelector('ol');
     var caption = fig.querySelector('figcaption');
-    var now = 0, timer = null, seen = false, playing = !calm;
+    var now = 0, timer = null, seen = false;
 
     function show(i) {
       var last = now;
@@ -24,17 +23,17 @@
       });
       caption.textContent = pics[now].getAttribute('data-caption');
     }
-    function run() {
-      clearInterval(timer);
-      timer = playing && seen ? setInterval(function () {
+    function run(wait) {
+      clearTimeout(timer);
+      if (!seen) { return; }
+      timer = setTimeout(function () {
         var next = pics[(now + 1) % pics.length];
         // Wait for a picture that is still loading, so the frame never fades to nothing.
         if (next.complete && next.naturalWidth) { show(now + 1); }
-      }, 3000) : null;
-      pause.textContent = playing ? 'Pause' : 'Play';
-      pause.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' the steps');
+        run();
+      }, wait || 3000);
     }
-    function pick(i) { playing = false; show(i); run(); }
+    function pick(i) { show(i); run(7000); }
     function button(cls, label, act, home) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -46,7 +45,6 @@
     }
     button('prev', 'Previous step', function () { pick(now - 1); }, box);
     button('next', 'Next step', function () { pick(now + 1); }, box);
-    var pause = button('pause', '', function () { playing = !playing; if (playing) { show(now + 1); } run(); }, box);
     var steps = pics.map(function (p, i) {
       var li = document.createElement('li');
       bar.appendChild(li);

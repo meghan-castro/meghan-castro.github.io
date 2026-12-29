@@ -16,12 +16,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=e63a6274">
+<link rel="stylesheet" href="css/site.css?v=629062b1">
 <script src="js/menu.js?v=482bc18a" defer></script>
-<script src="js/site.js?v=3115b7c3" defer></script>
+<script src="js/site.js?v=11ebf45a" defer></script>
 <script src="js/compare.js?v=23995ca8" defer></script>
 <script src="js/slides.js?v=2c3409da" defer></script>
-<script src="js/progress.js?v=ddfa1a97" defer></script>
+<script src="js/progress.js?v=c977e277" defer></script>
 <script src="js/popup.js?v=97875e35" defer></script>
 </head>
 <body>
@@ -36,6 +36,7 @@
           <ul>
             <li><a href="emf1-battery.html">EMF1 Battery Housing</a></li>
             <li><a href="emf1-powertrain.html">EMF1 Motor Output Shaft</a></li>
+            <li><a href="emf1.html#module-testing">EMF1 Module Testing</a></li>
             <li><a href="mandalorian.html" aria-current="page">Mandalorian</a></li>
             <li><a href="brake-rotor.html">Brake Rotor Failure Analysis</a></li>
             <li><a href="weed-blaster.html">The Weed Blaster</a></li>
@@ -82,10 +83,7 @@
     </div>
     <dl class="strip-facts"><div><dt>Role</dt><dd>Programming, machining and anodizing</dd></div><div><dt>Team</dt><dd>Individual project</dd></div><div><dt>Dates</dt><dd>December 2023</dd></div><div><dt>Result</dt><dd>First 4th axis part, completed in two operations</dd></div></dl><h2 class="sect">First Operation</h2>
     <div class="two">
-      <div><figure class="flip fill first-op" style="--r: 4 / 5"><div class="slides" role="group" aria-label="First operation">
-      <div class="strip"><img data-caption="Mandalorian After the First CNC Operation" src="img/mando-op1-crop.jpg" width="704" height="880" loading="lazy" alt="Rough machined aluminum Mandalorian on a shop table">
-        <img data-caption="Mini Mandalorian" src="img/mini-mando.jpg" width="900" height="1125" loading="lazy" alt="Small rough machined Mandalorian beside a block of aluminum stock"></div>
-    </div><figcaption>Mandalorian After the First CNC Operation</figcaption></figure></div>
+      <div><div class="twin"><figure><img src="img/mando-op1-crop.jpg" width="704" height="880" loading="lazy" alt="Rough machined aluminum Mandalorian on a shop table"><figcaption>After the First Operation</figcaption></figure><figure><img src="img/mini-mando.jpg" width="900" height="1125" loading="lazy" alt="Small rough machined Mandalorian beside a block of aluminum stock"><figcaption>Mini Mandalorian</figcaption></figure></div></div>
       <div>
       <p>Before the first operation, I faced the stock on a manual lathe to give it a better surface finish and to fit it in the 4th axis.</p>
       <p>The first operation was done on the 4th axis. This operation roughed out the Mandalorian with roughly 0.01 in of stock to leave (STL) everywhere except the visor. Finishing toolpaths, such as the 4th axis flow, were used to achieve as smooth a finish as possible on the visor. The total time for this operation was roughly one hour, using a 1/2 in bullnose, a 1/8 in ball and a 1/64 in bullnose end mill.</p></div>
@@ -94,26 +92,24 @@
       <div>
       <p>Next, I learned to anodize, mainly through trial and error. The process used three baths: sulfuric acid, dye and boiling water. The acid bath was a 4:1 solution of distilled water to sulfuric acid, which came from a Lowe's drain cleaner that was 90% sulfuric acid. The boiling water sealed the pores of the anodized layer and locked in the dye.</p>
       <p>The part was left in each bath for half an hour every time, and only the current density varied between attempts. I found that 0.5 amps per square inch was the most efficient for anodizing and dyeing the aluminum. It took many attempts before the process became reliable.</p></div>
-      <div><figure class="tall flip"><div class="slides" role="group" aria-label="Anodizing pictures">
+      <div><div class="twin"><figure class="flip fill" style="--r: 4 / 5"><div class="slides" role="group" aria-label="Anodizing tests">
       <div class="strip"><img data-caption="Early Anodizing Test Piece" src="img/anodize-1.jpg" width="800" height="1000" loading="lazy" alt="Small purple anodized test bracket">
         <img data-caption="Test Piece After the Dye Bath" src="img/anodize-dye.jpg" width="800" height="1000" loading="lazy" alt="Purple test bracket hanging on a wire above a beaker of dark dye">
-        <img data-caption="Mines Formula Test Pieces" src="img/anodize-plates-2.jpg" width="800" height="1000" loading="lazy" alt="Column of seven Mines Formula test plates in shades from bare silver to black">
-        <img data-caption="Mandalorian After Anodizing" src="img/anodize-4.jpg" width="800" height="1000" loading="lazy" alt="Dark blue anodized Mandalorian before the second operation"></div>
-    </div><figcaption>Early Anodizing Test Piece</figcaption></figure></div>
+        <img data-caption="Mines Formula Test Pieces" src="img/anodize-plates-2.jpg" width="800" height="1000" loading="lazy" alt="Column of seven Mines Formula test plates in shades from bare silver to black"></div>
+    </div><figcaption>Early Anodizing Test Piece</figcaption></figure><figure><img src="img/anodize-4.jpg" width="800" height="1000" loading="lazy" alt="Dark blue anodized Mandalorian before the second operation"><figcaption>Mandalorian After Anodizing</figcaption></figure></div></div>
     </div><h2 class="sect">Second Operation</h2>
     <div class="two">
       <div>
       <p>The second operation returned to the 4th axis to machine off the anodized layer in sections. The goal was to keep the visor the dark blue anodized color while polishing the rest of the helmet to a shiny finish, more similar to that of the show.</p>
       <p>Including both operations, the total run time of the program was 12 hours. In accordance with the general rule of manufacturing, the work took three times as long, almost my entire break.</p>
-      <p>The 4th axis was an aftermarket rotary table, so its rigidity during simultaneous machining was minimal. For a smooth surface finish, the toolpaths had to be slow and remove minimal material, which required excessive time to reach the result I wanted.</p>
-      <p>After removing the part from the machine, I used a Dremel to clean up corners that the end mills could not reach, and then a polishing wheel to achieve a mirror-like finish.</p></div>
+      <p>The 4th axis was an aftermarket rotary table, so its rigidity during simultaneous machining was minimal. For a smooth surface finish, the toolpaths had to be slow and remove minimal material, which required excessive time to reach the result I wanted.</p></div>
       <div><figure class="stages" role="group" aria-label="Second operation, step by step"><div class="slides one"><div class="strip">
         <img data-caption="Anodized Part Before the Second Operation" class="on" src="img/mando-step-1.jpg" width="1500" height="1000" loading="lazy" alt="Dark anodized Mandalorian in the 4th axis chuck">
         <img data-caption="First Cheek Machined Back to Bare Aluminum" src="img/mando-step-2.jpg" width="1500" height="1000" loading="lazy" alt="One cheek and ear cut back to bright aluminum, the rest still dark">
         <img data-caption="Most of the Front Machined, Dome Still Anodized" src="img/mando-step-3.jpg" width="1500" height="1000" loading="lazy" alt="Front of the helmet mostly bright, with a dark dome and visor">
         <img data-caption="One Section Left" src="img/mando-step-4.jpg" width="1500" height="1000" loading="lazy" alt="Dome and front bright, with one cheek still dark">
         <img data-caption="Finished in the Machine" src="img/mando-step-5.jpg" width="1500" height="1000" loading="lazy" alt="Whole helmet bright except for the dark visor"></div></div><ol></ol><figcaption>Anodized Part Before the Second Operation</figcaption></figure></div>
-    </div><div class="row" style="--n: 3; --r: 4 / 3">
+    </div><p>After removing the part from the machine, I used a Dremel to clean up corners that the end mills could not reach, and then a polishing wheel to achieve a mirror-like finish.</p><div class="row" style="--n: 3; --r: 4 / 3">
       <figure><img src="img/mando-above.jpg" width="1200" height="900" loading="lazy" alt="Mandalorian in the chuck from above, with one cheek cut to bright metal"><figcaption>First Cheek from Above</figcaption></figure>
       <figure class="op2"><div class="clip"><video data-clip="always" muted loop playsinline preload="none" width="600" height="1066" poster="video/cnc-machining-poster.jpg" aria-label="CNC mill cutting a part held on the 4th axis, with coolant running"><source src="video/cnc-machining.mp4" type="video/mp4"></video></div><figcaption>Second Operation on the 4th Axis</figcaption></figure>
       <figure><img src="img/mando-finished.jpg" width="1200" height="900" loading="lazy" alt="Bright aluminum Mandalorian with a dark visor on a shop cart"><figcaption>Finished Part Before Polishing</figcaption></figure>
