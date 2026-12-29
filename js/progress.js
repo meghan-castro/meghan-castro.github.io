@@ -10,8 +10,11 @@
     var now = 0, timer = null, seen = false, playing = !calm;
 
     function show(i) {
+      var last = now;
       now = (i + pics.length) % pics.length;
       pics.forEach(function (p, k) {
+        // The last picture stays underneath while the next one fades in over it.
+        if (last !== now) { p.classList.toggle('was', k === last); }
         p.classList.toggle('on', k === now);
         if (k === now) { p.removeAttribute('aria-hidden'); } else { p.setAttribute('aria-hidden', 'true'); }
       });
