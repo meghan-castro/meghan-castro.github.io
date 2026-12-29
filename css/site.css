@@ -1070,6 +1070,3 @@ main .band .steps figure > img[src*="mando-op1"]:not(#x) { aspect-ratio: 5 / 4 !
 
 /* Phone menu: ten projects fit above the browser's toolbar */
 @media (max-width: 720px) and (max-height: 700px) { .menu a { min-height: 36px; } }
-
-/* Slideshow: room for two caption lines on phones, so the page does not move between steps */
-@media (max-width: 480px) { .stages figcaption { min-height: 2.9em; } }
