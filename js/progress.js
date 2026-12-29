@@ -6,7 +6,10 @@
     var pics = [].slice.call(fig.querySelectorAll('.strip img'));
     var bar = fig.querySelector('ol');
     var caption = fig.querySelector('figcaption');
+    var words = document.createElement('span');
     var now = 0, timer = null, seen = false;
+    caption.textContent = '';
+    caption.classList.add('turn');
 
     function show(i) {
       var last = now;
@@ -21,7 +24,7 @@
         s.classList.toggle('done', k <= now);
         if (k === now) { s.setAttribute('aria-current', 'step'); } else { s.removeAttribute('aria-current'); }
       });
-      caption.textContent = pics[now].getAttribute('data-caption');
+      words.textContent = pics[now].getAttribute('data-caption');
     }
     function run(wait) {
       clearTimeout(timer);
@@ -43,8 +46,9 @@
       home.appendChild(b);
       return b;
     }
-    button('prev', 'Previous step', function () { pick(now - 1); }, box);
-    button('next', 'Next step', function () { pick(now + 1); }, box);
+    button('arrow prev', 'Previous step', function () { pick(now - 1); }, caption);
+    caption.appendChild(words);
+    button('arrow next', 'Next step', function () { pick(now + 1); }, caption);
     var steps = pics.map(function (p, i) {
       var li = document.createElement('li');
       bar.appendChild(li);

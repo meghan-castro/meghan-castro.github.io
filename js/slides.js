@@ -1,5 +1,6 @@
 // Several pictures in one frame: arrows, swipe and a counter.
-// On project pages the caption changes with the picture.
+// On project pages the arrows sit on either side of the caption, which changes with the picture.
+// On project cards they sit at the end of the title line.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.slides:not(.one)').forEach(function (box) {
@@ -13,18 +14,28 @@
 
     var count = document.createElement('p');
     count.className = 'count';
-    (caption || count).setAttribute('role', 'status');
+    var words = caption && document.createElement('span');
+    (words || count).setAttribute('role', 'status');
+    var line = caption || document.createElement('div');
+    if (caption) {
+      caption.textContent = '';
+      caption.classList.add('turn');
+    } else {
+      line.className = 'title-line';
+      title.parentNode.insertBefore(line, title);
+      line.appendChild(title);
+    }
 
     function show(i) {
       now = i;
       var text = (i + 1) + ' / ' + total;
       if (count.textContent !== text) { count.textContent = text; }
-      if (caption) { caption.textContent = strip.children[i].getAttribute('data-caption'); }
+      if (words) { words.textContent = strip.children[i].getAttribute('data-caption'); }
     }
     function arrow(name, label, step) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = name;
+      b.className = 'arrow ' + name;
       b.setAttribute('aria-label', label + ' picture, ' + name);
       b.addEventListener('click', function () {
         var next = (now + step + total) % total;
@@ -33,11 +44,19 @@
         show(next);
         strip.scrollTo({ left: next * strip.clientWidth, behavior: jump ? 'instant' : 'smooth' });
       });
-      box.appendChild(b);
+      home.appendChild(b);
+    }
+    var home = line;
+    if (!caption) {
+      home = document.createElement('div');
+      home.className = 'arrows';
+      line.appendChild(home);
     }
     arrow('prev', 'Previous', -1);
+    if (words) { line.appendChild(words); }
     arrow('next', 'Next', 1);
-    box.appendChild(count);
+    // Nothing covers the axes of a graph, so its counter sits below the caption.
+    (/graphs|plots/.test(box.parentNode.className) ? box.parentNode : box).appendChild(count);
     show(0);
 
     // Swiping updates the counter once the picture has settled.

@@ -33,11 +33,10 @@
   var box = document.createElement('dialog');
   box.className = 'zoom';
   box.setAttribute('aria-label', 'Larger picture');
-  box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>' +
-    '<button type="button" class="prev" aria-label="Previous picture"></button>' +
-    '<button type="button" class="next" aria-label="Next picture"></button>' +
+  box.innerHTML = '<figure><img alt=""><figcaption class="turn"><button type="button" class="arrow prev" aria-label="Previous picture"></button>' +
+    '<span></span><button type="button" class="arrow next" aria-label="Next picture"></button></figcaption></figure>' +
     '<button type="button" class="shut" aria-label="Close"></button>';
-  var img = box.querySelector('img'), cap = box.querySelector('figcaption');
+  var img = box.querySelector('img'), cap = box.querySelector('figcaption span');
   var prev = box.querySelector('.prev'), next = box.querySelector('.next');
   var group = [], at = 0;
 
@@ -67,7 +66,7 @@
   prev.addEventListener('click', function () { show(at - 1); });
   next.addEventListener('click', function () { show(at + 1); });
   box.querySelector('.shut').addEventListener('click', function () { box.close(); });
-  box.querySelector('figure').addEventListener('click', function (e) { if (e.target !== img) { box.close(); } });
+  box.querySelector('figure').addEventListener('click', function (e) { if (e.target !== img && !e.target.closest('button')) { box.close(); } });
   closeOnBackdrop(box);
   box.addEventListener('keydown', function (e) {
     if (group.length < 2) { return; }
