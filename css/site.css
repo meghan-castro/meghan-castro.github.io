@@ -1021,7 +1021,7 @@ main .stages .strip .was ~ .on, main .stages .strip .on:has(~ .was) { animation:
 .mixed figure + figure img { aspect-ratio: .8; }
 @media (max-width: 600px) { .mixed { grid-template-columns: minmax(0, 1fr); } }
 .home-facts { margin-top: 48px; }
-.pin-fit .clip { aspect-ratio: 1; box-sizing: border-box; }
+.pin-fit .clip { aspect-ratio: 5 / 4; box-sizing: border-box; }
 .pin-fit .clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 901px) {
   main .band .steps > .two:not(.gap, .level):has(> div:first-child > .first-op) { grid-template-columns: 252px minmax(0, 1fr); }
@@ -1043,3 +1043,4 @@ main .stages .strip .was ~ .on, main .stages .strip .on:has(~ .was) { animation:
 /* Two cards on their own: a little larger than the three per row, centered */
 @media (min-width: 600px) { .projects.just-two { grid-template-columns: repeat(2, minmax(0, 460px)); justify-content: center; } }
 @media (min-width: 1000px) { .projects.just-two { column-gap: 48px; } }
+@media (max-width: 720px) { main .two + p { margin-top: 26px; } }
