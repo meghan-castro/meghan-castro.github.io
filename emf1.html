@@ -146,9 +146,13 @@
     <div class="two top">
       <div>
       <p>Each cell connects to the busbar through a thin nickel fusible link. If a cell shorts internally, the cells in parallel with it discharge into the fault. The link then melts and isolates the shorted cell.</p>
-      <p>The cells are rated for 45 A. Each link must carry that current continuously and still open quickly under a fault, so we targeted a maximum continuous current of about 80 A. The links currently pass at every current level required for Formula SAE technical inspection.</p></div>
-      <div><figure class="tall crop-link"><div class="clip"><video data-clip="always" muted loop playsinline preload="none" width="1080" height="960" poster="video/fusible-link-2.jpg" aria-label="Slow motion of a thin metal link glowing red and breaking between two copper blocks"><source src="video/fusible-link-2.mp4" type="video/mp4"></video></div><figcaption>Fusible Link Test</figcaption></figure></div>
-    </div>
+      <p>The cells are rated for 45 A. Each link must carry that current continuously and still open quickly under a fault, so we targeted a maximum continuous current of about 80 A. The links currently pass at every current level required for Formula SAE technical inspection.</p>
+      <p>The video shows a preliminary test. The test setup and the link manufacturing have both been updated since then. Accurate slots were very difficult to make, because few tools can cut nickel strip this thin.</p></div>
+      <div><figure class="tall crop-link"><div class="clip"><video data-clip="always" muted loop playsinline preload="none" width="1080" height="960" poster="video/fusible-link-2.jpg" aria-label="Slow motion of a thin metal link glowing red and breaking between two copper blocks"><source src="video/fusible-link-2.mp4" type="video/mp4"></video></div><figcaption>Preliminary Fusible Link Test</figcaption></figure></div>
+    </div><div class="spec"><table>
+      <thead><tr><th scope="col">Test Setup Update</th><th scope="col">Reason</th></tr></thead>
+      <tbody><tr><th scope="row">Clamp the link between two thin washers</th><td>The copper busbars in the first setup were a larger heat sink than those in the module. The washers minimize both the heat sink and the electrical resistance.</td></tr><tr><th scope="row">Cover the link with a small container</th><td>Convective heat transfer to the open air kept the link from fusing.</td></tr><tr><th scope="row">Insulate the area underneath the link</th><td>In the module, the links are above the cells and outside the path of the cooling airflow.</td></tr><tr><th scope="row">Sand corrosion off the copper wire terminals between tests</th><td>This reduces the contact resistance of the setup. In the module, the contact resistances from cell to nickel strip and from cell to busbar are almost negligible.</td></tr></tbody>
+    </table></div>
   </div>
 </section><section class="band">
   <div class="wrap">
