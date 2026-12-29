@@ -993,3 +993,41 @@ footer { border-top: 0; }
 body > header .wrap { width: calc(100% - 2 * clamp(20px, 2.5vw, 48px)); }
 .name { margin-left: -2px; }
 .opening:not(.still, .carback) .pause { right: clamp(20px, 2.5vw, 48px); }
+
+/* progress pictures (Mandalorian second operation): same position in every step, fading from one to the next */
+.stages { max-width: 780px; margin: 36px auto 0; }
+.stages .slides { margin-bottom: 0; }
+.stages .strip { display: grid; aspect-ratio: 3 / 2; overflow: hidden; }
+main .stages .strip img:not(.opening *, .projects *) { grid-area: 1 / 1; display: block; width: 100%; height: 100%; max-width: none; padding: 0; border: 0; border-radius: 0; background: none; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity .8s, visibility 0s .8s; }
+main .stages .strip img.on:not(.opening *, .projects *) { z-index: 1; opacity: 1; visibility: visible; transition: opacity .8s; }
+.stages .slides .pause { top: auto; right: 17px; bottom: 17px; width: auto; height: auto; min-height: 36px; margin: 0; padding: 0 14px; border-radius: 4px; z-index: 2; }
+.stages .slides .pause::before { content: none; }
+.stages .slides :is(.prev, .next) { z-index: 2; }
+.stages ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.stages li { margin: 0; padding: 0; }
+.stages .step { width: 100%; min-height: 44px; padding: 8px 0 0; border: 0; border-top: 4px solid #c5d9f0; background: none; color: var(--deep); font: 400 16px/1 "IBM Plex Sans", "Segoe UI", sans-serif; cursor: pointer; transition: border-color .3s; }
+.stages .step.done { border-top-color: var(--blue); }
+.stages .step[aria-current] { font-weight: 700; }
+.stages .step:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.stages figcaption { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { main .stages .strip img:not(.opening *, .projects *) { transition: none; } }
+.mixed { display: grid; grid-template-columns: 1.5fr .8fr; gap: 28px; margin-top: 40px; align-items: start; }
+.mixed figure { margin: 0; min-width: 0; }
+.mixed img { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
+.mixed figure + figure img { aspect-ratio: .8; }
+@media (max-width: 600px) { .mixed { grid-template-columns: minmax(0, 1fr); } }
+.home-facts { margin-top: 48px; }
+.pin-fit .clip { aspect-ratio: 1; box-sizing: border-box; }
+.pin-fit .clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 901px) {
+  main .band .steps > .two:not(.gap, .level):has(> div:first-child > .first-op) { grid-template-columns: 252px minmax(0, 1fr); }
+  main .band .two:not(.gap, .level) > div > .first-op.flip:only-child:not(.graphs, .plots) > .slides { aspect-ratio: 4 / 5 !important; }
+}
+@media (max-width: 900px) { .first-op { max-width: 330px; } }
+/* the narrowest phones: a smaller portrait on About Me, so the title and buttons fit beside it */
+@media (max-width: 340px) and (orientation: portrait) {
+  .title.deep .two.about > img { width: 122px !important; height: 122px !important; }
+  .title.deep .two.about .cv { left: 138px; top: 48px; gap: 6px; }
+  .title.deep .two.about .cv .btn { min-height: 34px; }
+  .title.deep .two.about h1 { margin-top: -12px; }
+}
