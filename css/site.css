@@ -1055,9 +1055,9 @@ main .band .spec + p.after { margin-top: 28px; }
 }
 
 /* Click-through pictures: dark blue arrows with a light blue outline, on either side of the caption or, on project cards, of the title */
-.arrow { position: relative; z-index: 1; flex: none; width: 25px; height: 24px; padding: 0; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cg%3E%3Cpath d='M4 12h23M18 4l9 8-9 8' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%235a98f7' stroke-width='7'/%3E%3Cpath d='M4 12h23M18 4l9 8-9 8' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%230b1f44' stroke-width='3.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; cursor: pointer; }
+.arrow { position: relative; z-index: 1; flex: none; width: 28px; height: 24px; padding: 0; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cg%3E%3Cpath d='M4 12h23M18 4l9 8-9 8' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%235a98f7' stroke-width='7'/%3E%3Cpath d='M4 12h23M18 4l9 8-9 8' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%230b1f44' stroke-width='3.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; cursor: pointer; }
 .arrow.prev { transform: scaleX(-1); }
-.arrow::after { content: ""; position: absolute; inset: -10px; } /* a finger needs 44 px */
+.arrow::after { content: ""; position: absolute; inset: -10px -8px; } /* a finger needs 44 px */
 @media (hover: hover) { .arrow:hover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cg%3E%3Cpath d='M4 12h23M18 4l9 8-9 8' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%235a98f7' stroke-width='7'/%3E%3Cpath d='M4 12h23M18 4l9 8-9 8' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%232b66c4' stroke-width='3.6'/%3E%3C/g%3E%3C/svg%3E"); } }
 .arrow:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; border-radius: 2px; }
 .arrow[hidden] { display: none; }
@@ -1070,8 +1070,8 @@ figcaption.turn > span, .title-line h3 { flex: 1; min-width: 0; text-wrap: balan
 /* narrow cards on tablets, and the pair of small pictures on phones: smaller arrows, so the words keep their room */
 @media (min-width: 600px) and (max-width: 1099px) {
   .title-line { gap: 4px; }
-  .title-line .arrow { width: 21px; height: 21px; }
+  .title-line .arrow { width: 23px; height: 21px; }
   .projects h3 { font-size: 18px; }
   .projects.just-two h3 { font-size: 20px; }
 }
-@media (max-width: 480px) { .twin figcaption.turn { gap: 4px; } .twin .arrow { width: 20px; } }
+@media (max-width: 480px) { .twin figcaption.turn { gap: 4px; } .twin .arrow { width: 21px; } }
