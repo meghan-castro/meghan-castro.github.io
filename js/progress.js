@@ -10,6 +10,10 @@
     var now = 0, timer = null, seen = false;
     caption.textContent = '';
     caption.classList.add('turn');
+    var turner = document.createElement('div');
+    turner.className = 'turner';
+    var count = document.createElement('span');
+    count.className = 'count';
 
     function show(i) {
       var last = now;
@@ -24,6 +28,7 @@
         s.classList.toggle('done', k <= now);
         if (k === now) { s.setAttribute('aria-current', 'step'); } else { s.removeAttribute('aria-current'); }
       });
+      count.textContent = (now + 1) + ' / ' + pics.length;
       words.textContent = pics[now].getAttribute('data-caption');
     }
     function run(wait) {
@@ -46,15 +51,15 @@
       home.appendChild(b);
       return b;
     }
-    button('arrow prev', 'Previous step', function () { pick(now - 1); }, caption);
     caption.appendChild(words);
-    button('arrow next', 'Next step', function () { pick(now + 1); }, caption);
+    caption.appendChild(turner);
+    button('arrow prev', 'Previous step', function () { pick(now - 1); }, turner);
+    turner.appendChild(count);
+    button('arrow next', 'Next step', function () { pick(now + 1); }, turner);
     var steps = pics.map(function (p, i) {
       var li = document.createElement('li');
       bar.appendChild(li);
-      var b = button('step', 'Step ' + (i + 1) + ': ' + p.getAttribute('data-caption'), function () { pick(i); }, li);
-      b.textContent = i + 1;
-      return b;
+      return button('step', 'Step ' + (i + 1) + ': ' + p.getAttribute('data-caption'), function () { pick(i); }, li);
     });
 
     // Swipe on a phone

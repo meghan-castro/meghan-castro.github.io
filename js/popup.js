@@ -33,11 +33,12 @@
   var box = document.createElement('dialog');
   box.className = 'zoom';
   box.setAttribute('aria-label', 'Larger picture');
-  box.innerHTML = '<figure><img alt=""><figcaption class="turn"><button type="button" class="arrow prev" aria-label="Previous picture"></button>' +
-    '<span></span><button type="button" class="arrow next" aria-label="Next picture"></button></figcaption></figure>' +
+  box.innerHTML = '<figure><img alt=""><figcaption class="turn"><span></span><div class="turner"><button type="button" class="arrow prev" aria-label="Previous picture"></button>' +
+    '<span class="count"></span><button type="button" class="arrow next" aria-label="Next picture"></button></div></figcaption></figure>' +
     '<button type="button" class="shut" aria-label="Close"></button>';
   var img = box.querySelector('img'), cap = box.querySelector('figcaption span');
   var prev = box.querySelector('.prev'), next = box.querySelector('.next');
+  var turner = box.querySelector('.turner'), count = box.querySelector('.count');
   var group = [], at = 0;
 
   function text(i) {
@@ -57,6 +58,7 @@
   function show(n) {
     at = (n + group.length) % group.length;
     cap.textContent = text(group[at]);
+    count.textContent = (at + 1) + ' / ' + group.length;
     img.alt = group[at].alt;
     img.src = group[at].currentSrc || group[at].getAttribute('src');
     fit();
@@ -78,7 +80,7 @@
     var strip = i.closest('.strip');
     group = strip ? [].slice.call(strip.querySelectorAll('img')) : [i];
     if (!box.isConnected) { document.body.appendChild(box); }
-    prev.hidden = next.hidden = group.length < 2;
+    turner.hidden = group.length < 2;
     show(group.indexOf(i));
     box.showModal();
   }

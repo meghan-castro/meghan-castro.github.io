@@ -1,6 +1,6 @@
 // Several pictures in one frame: arrows, swipe and a counter.
-// The arrows sit on either side of the caption, which changes with the picture.
-// Project cards have no caption, so there they sit on either side of the title.
+// The counter sits between two thin arrows, to the right of the caption, which changes with the picture.
+// Project cards have no caption, so there it sits to the right of the title.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.slides:not(.one)').forEach(function (box) {
@@ -12,7 +12,7 @@
     var caption = box.parentNode.querySelector('figcaption');
     var now = 0;
 
-    var count = document.createElement('p');
+    var count = document.createElement('span');
     count.className = 'count';
     var words = caption && document.createElement('span');
     (words || count).setAttribute('role', 'status');
@@ -43,13 +43,15 @@
         show(next);
         strip.scrollTo({ left: next * strip.clientWidth, behavior: jump ? 'instant' : 'smooth' });
       });
-      line.appendChild(b);
+      turner.appendChild(b);
     }
-    arrow('prev', 'Previous', -1);
     line.appendChild(words || title);
+    var turner = document.createElement('div');
+    turner.className = 'turner';
+    line.appendChild(turner);
+    arrow('prev', 'Previous', -1);
+    turner.appendChild(count);
     arrow('next', 'Next', 1);
-    // Nothing covers the axes of a graph, so its counter sits below the caption.
-    (/graphs|plots/.test(box.parentNode.className) ? box.parentNode : box).appendChild(count);
     show(0);
 
     // Swiping updates the counter once the picture has settled.
