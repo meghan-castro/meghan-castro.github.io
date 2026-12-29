@@ -1077,6 +1077,9 @@ figcaption.turn::before { content: ""; flex: none; width: 83px; } /* as wide as 
   figcaption.turn > span { flex: none; max-width: 100%; }
   .turner { margin-right: 0; }
 }
+/* beside another picture the caption comes first, so the captions line up */
+@container (max-width: 380px) { .twin figcaption.turn { flex-direction: column; } }
+@media (min-width: 600px) { @container (max-width: 380px) { figcaption.turn { flex-direction: column; } } }
 @media (max-width: 480px) {
   .zoom figcaption.turn { flex-direction: column-reverse; align-items: center; gap: 4px; }
   .zoom figcaption.turn::before { content: none; }
