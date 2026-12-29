@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="css/site.css?v=e8043d95">
+<link rel="stylesheet" href="css/site.css?v=e0013ca4">
 <script src="js/menu.js?v=482bc18a" defer></script>
 <script src="js/site.js?v=11ebf45a" defer></script>
 <script src="js/slides.js?v=2c3409da" defer></script>
@@ -83,7 +83,7 @@
     <div class="solo">
       
       <div>
-      <p>I am responsible for the battery housing design and for packaging the battery in the car. I also selected the final drive ratio, verified the strength of the motor output shaft and sized the fusible links that isolate a faulted cell.</p></div>
+      <p>I am responsible for the battery housing design and for packaging the battery and inverter in the car. I also selected the final drive ratio, verified the strength of the motor output shaft and sized the fusible links that isolate a faulted cell.</p></div>
     </div><div class="projects just-two"><article>
         <div class="slides" role="group" aria-label="Pictures of EMF1 Battery Housing">
           <div class="strip"><img src="img/housing-original.jpg" width="1200" height="900" loading="lazy" alt="CAD model of the original battery housing with three levels of stacked slots">
@@ -99,14 +99,19 @@
   </div>
 </section><section class="band">
   <div class="wrap">
-    <h2 class="sect">Rear Suspension Redesign</h2>
+    <h2 class="sect">Inverter Packaging</h2>
     <div class="two top">
       <div>
-      <p>EMF1 required changes to the rear suspension geometry. I managed this project and directed my team toward a solution that met the requirements of the drivetrain, chassis and suspension within our time and budget. Teammates completed the computer-aided design (CAD) and hand calculations.</p>
-      <p>In its original forward position, the pushrod would have hit the driveshaft. Our first solution was to swap the left and right uprights, which angled the pushrod rearward and allowed us to reuse the existing <span class="nb">A-arm</span>s. This decision was made before the chassis redesign was far enough along to verify it, and we later found that the pushrod still passed through the driveshaft.</p>
-      <p>Shortening the pushrod would have required new uprights and <span class="nb">A-arm</span> ends, and Formula SAE rules did not allow us to move any chassis tubes. Instead, the team added a cross tube to the chassis where the springs will mount. The new spring location is much higher than the original, which provides clearance for the full range of motion of the driveshaft and keeps it below the angle at which it would fail catastrophically.</p></div>
-      <div><figure><img src="img/rear-suspension.jpg" width="1314" height="1106" loading="lazy" alt="CAD of one rear corner of the car, with the spring mounted high above the driveshaft"><figcaption>New Spring Location, Bellcrank Not Shown</figcaption></figure></div>
-    </div>
+      <p>All high voltage components and cables must stay inside the rollover protection envelope, which left little room for the inverter.</p>
+      <p>EMF1 uses a redesigned MF12 chassis, so my first step was to correct the computer-aided design (CAD) files. I reorganized the full car assembly and isolated the components of each subsystem into their own subassembly, which allows the teams to work on the CAD simultaneously without affecting each other.</p>
+      <p>I then modeled a shroud that shows the volume in which the inverter is allowed. The shroud is based on Formula SAE rules and on requirements specific to our car.</p></div>
+      <div><figure><img src="img/inverter-volume.jpg" width="1050" height="1032" loading="lazy" alt="Side view of the rear of EMF1 with the shroud in light gray around the inverter, battery housing and motor"><figcaption>Shroud Around the Inverter, Battery and Motor</figcaption></figure></div>
+    </div><div class="spec"><table>
+      <thead><tr><th scope="col">Requirement</th><th scope="col">Reason</th></tr></thead>
+      <tbody><tr><th scope="row">Keep all components and cables inside the rollover protection envelope</th><td>Formula SAE rules require this for the high voltage system.</td></tr><tr><th scope="row">Keep the inverter below the shoulder strap mount</th><td>This mount sets the upper limit of the allowed volume.</td></tr><tr><th scope="row">Remove the battery through the bottom of the car</th><td>The seat opening narrows quickly, the seat and firewall are difficult to install, and the pack is heavy.</td></tr><tr><th scope="row">Leave the inverter installed when the battery is removed</th><td>The inverter is liquid cooled, so it cannot be uninstalled with every battery removal.</td></tr><tr><th scope="row">Route three 70 mm² cables from the inverter to the motor</th><td>The minimum bend radius of each cable is three times its diameter.</td></tr><tr><th scope="row">Keep the motor above the battery housing</th><td>The motor cannot be lowered to create more room for the cables.</td></tr></tbody>
+    </table></div>
+    <p class="after">With these requirements and the size of the inverter, the car could not be packaged. To solve this, I extended the wheelbase by 2 in. The entire extension is in the rear of the car, because the front of the chassis is unchanged from MF12.</p>
+    <p>The suspension nodes are imported from a spreadsheet of OptimumK points, and every subsystem references the chassis. I modified the chassis CAD and its references, moved the suspension nodes manually and updated all of the geometry sketches that the subsystems are based on. The extension solved the packaging problem and should also make the drivetrain easier to assemble.</p>
   </div>
 </section><section class="band">
   <div class="wrap">
@@ -147,6 +152,17 @@
   </div>
 </section><section class="band">
   <div class="wrap">
+    <h2 class="sect">Rear Suspension Redesign</h2>
+      <p>EMF1 required changes to the rear suspension geometry. I managed this project and directed my team toward a solution that met the requirements of the drivetrain, chassis and suspension within our time and budget. Teammates completed the CAD and hand calculations.</p>
+      <p>In its original forward position, the pushrod would have hit the driveshaft. Our first solution was to swap the left and right uprights, which angled the pushrod rearward and allowed us to reuse the existing <span class="nb">A-arm</span>s. This decision was made before the chassis redesign was far enough along to verify it, and we later found that the pushrod still passed through the driveshaft.</p>
+      <p>Shortening the pushrod would have required new uprights and <span class="nb">A-arm</span> ends, and Formula SAE rules did not allow us to move any chassis tubes. Instead, the team added a cross tube to the chassis where the springs will mount. The new spring location is much higher than the original, which provides clearance for the full range of motion of the driveshaft and keeps it below the angle at which it would fail catastrophically.</p>
+    <div class="row susp" style="--n: 2; --r: 4 / 3">
+      <figure><img src="img/rear-suspension-old.jpg" width="1312" height="990" loading="lazy" alt="CAD of one rear corner of the car, with the pushrod angled rearward beside the driveshaft and a low spring"><figcaption>First Redesign with the Pushrod Angled Rearward</figcaption></figure>
+      <figure><img src="img/rear-suspension.jpg" width="1314" height="1106" loading="lazy" alt="CAD of the same corner with the spring mounted high above the driveshaft"><figcaption>New Spring Location, Bellcrank Not Shown</figcaption></figure>
+    </div>
+  </div>
+</section><section class="band">
+  <div class="wrap">
     <h2 class="sect">Standard Operating Procedures</h2>
     <div class="two top">
       <div>
@@ -173,7 +189,8 @@
 <section class="band">
   <div class="wrap">
     <h2 class="sect">Lessons Learned</h2>
-    <div class="solo"><div><p>Completing one module before starting the other four gave us the opportunity to find problems in the design and assembly process early. Because most of the team is new, clear documentation is also essential, and the SOPs give every member the same instructions.</p></div></div>
+    <div class="solo"><div><p>Completing one module before starting the other four gave us the opportunity to find problems in the design and assembly process early. Because most of the team is new, clear documentation is also essential, and the SOPs give every member the same instructions.</p>
+      <p>Extending the wheelbase taught me the value of doing work correctly the first time. An earlier shortcut, importing a new sketch and updating only some of the references instead of updating the original sketch, made this change much harder and added several hours of work.</p></div></div>
   </div>
 </section>
 <section class="band">
